@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.7 최솟값과 최댓값</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-section="13.7">
+<div class="shell">
+  <nav class="side" aria-label="이 절의 목차">
+    <a class="home" href="index.html">전체 목차로</a>
+    <ol>
+      <li><a href="#local">극대와 극소</a></li>
+      <li><a href="#crit">임계점 · 예제 1, 2</a></li>
+      <li><a href="#test">2계 도함수 판정법</a></li>
+      <li><a href="#ex3">예제 3, 4</a></li>
+      <li><a href="#apply">활용 · 예제 5, 6</a></li>
+      <li><a href="#abs">최댓값과 최솟값 · 예제 7</a></li>
+      <li><a href="#summary">한눈에 정리</a></li>
+      <li><a href="#check">자가 점검</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="chapter">13장 편미분</p>
+      <h1><span class="num">13.7</span>최솟값과 최댓값</h1>
+      <canvas id="hero" aria-hidden="true"></canvas>
+    </header>
+
+    <p class="lede">일변수에서 극값 찾기는 $f'(x)=0$인 점을 찾고, $f''$의 부호로 위로 볼록인지 아래로 볼록인지 판정하는 것이었어요. 이변수에서도 같은 순서예요. 다만 곡면은 한 방향으로는 올라가고 다른 방향으로는 내려가는 <b>말안장 모양</b>이 있어서, 판정에 $f_{xx}$, $f_{yy}$, $f_{xy}$ 세 개를 함께 써요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="local">극대와 극소</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>1 정의</b> $(a,b)$ 부근의 $(x,y)$에 대해 $f(x,y)\le f(a,b)$이면 이변수함수 $f$는 $(a,b)$에서 <b>극대</b>(local maximum)이다. [이것은 중심이 $(a,b)$인 어떤 원판에 속하는 모든 점 $(x,y)$에 대해 $f(x,y)\le f(a,b)$임을 의미한다.] 수 $f(a,b)$는 <b>극댓값</b>(local maximum value)이다.</p>
+      <p style="margin:0">$(a,b)$ 부근의 $(x,y)$에 대해 $f(x,y)\ge f(a,b)$이면 $f$는 $(a,b)$에서 <b>극소</b>(local minimum)이고, $f(a,b)$는 <b>극솟값</b>(local minimum value)이다.</p>
+    </div>
+    <p>정의역의 <b>모든</b> 점 $(x,y)$에 대해 부등식이 성립하면 $f(a,b)$를 <b>최댓값</b>(absolute maximum) 또는 <b>최솟값</b>(absolute minimum)이라 해요. 산으로 치면 극대는 “봉우리 하나”, 최대는 “가장 높은 봉우리”예요.</p>
+    <div class="summary-box">
+      <p style="margin:0"><b>2 정리</b> $f$가 $(a,b)$에서 극대 또는 극소이고 1계 편도함수가 $(a,b)$에서 존재하면, $f_x(a,b)=0$이고 $f_y(a,b)=0$이다.</p>
+    </div>
+    <p>이유는 일변수의 페르마 정리와 같아요. $g(x)=f(x,b)$로 놓으면 $g$는 $x=a$에서 극대(또는 극소)이니 $g'(a)=f_x(a,b)=0$이고, $y$ 방향도 마찬가지예요. 기하학적으로는 13.4의 접평면 $z-z_0=f_x(x-a)+f_y(y-b)$가 $z=z_0$, 즉 <b>수평인 접평면</b>이 된다는 뜻이에요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="crit">임계점</h2>
+    <p>$f_x(a,b)=0$이고 $f_y(a,b)=0$이거나, 편도함수 중 하나가 존재하지 않는 점 $(a,b)$를 $f$의 <b>임계점</b>(critical point)이라 해요. 정리 2는 “극값은 임계점에서만 생긴다”는 뜻이에요. 하지만 일변수처럼 <b>임계점이라고 모두 극값은 아니에요.</b></p>
+
+    <div class="problem"><span class="tag">예제 1</span>$f(x,y)=x^2+y^2-2x-6y+14$의 극값을 구하라.</div>
+    <ol class="steps">
+      <li>$f_x(x,y)=2x-2$, $f_y(x,y)=2y-6$이고, 이 편도함수는 $x=1$, $y=3$에서 0이므로 유일한 임계점은 $(1,3)$이에요.</li>
+      <li>$f(x,y)$에 완전제곱을 취하면
+        $$f(x,y)=4+(x-1)^2+(y-3)^2$$</li>
+      <li>$(x-1)^2\ge0$, $(y-3)^2\ge0$이므로 모든 $x$, $y$에 대해 $f(x,y)\ge4$예요. 그러므로 $f(1,3)=4$는 극솟값이고, 사실 이것이 $f$의 최솟값이에요.</li>
+    </ol>
+    <p>$f$의 그래프는 꼭짓점이 $(1,3,4)$인 타원포물면이에요.</p>
+
+    <div class="problem"><span class="tag">예제 2</span>$f(x,y)=y^2-x^2$의 극값을 구하라.</div>
+    <ol class="steps">
+      <li>$f_x=-2x$, $f_y=2y$이므로 유일한 임계점은 $(0,0)$이고 $f(0,0)=0$이에요.</li>
+      <li>$x$축 위의 점에서는 $y=0$이라 $f(x,0)=-x^2\lt0$ ($x\ne0$).</li>
+      <li>$y$축 위의 점에서는 $x=0$이라 $f(0,y)=y^2>0$ ($y\ne0$).</li>
+      <li>원점을 중심으로 하는 어떤 원판에도 $f$가 양수인 점과 음수인 점이 모두 있어요. 그러므로 $f(0,0)=0$은 극댓값도 극솟값도 아니고, $f$는 극값이 없어요.</li>
+    </ol>
+    <p>그래프는 쌍곡포물면 $z=y^2-x^2$이에요. 원점에서 접평면은 수평($z=0$)이지만, $x$축 방향으로는 극대, $y$축 방향으로는 극소예요. 이런 점을 <b>안장점</b>(saddle point)이라 해요.</p>
+    <figure class="plot" id="fig-crit">
+      <figcaption>예제의 곡면과 임계점이에요. 곡면은 낮은 곳이 파랑, 높은 곳이 주황이에요. 빨간 점은 극대, 초록 점은 극소, 검은 점은 안장점이에요. 끌어서 돌려 보면 안장점에서는 한쪽 방향으로 올라가고 다른 쪽으로 내려가는 게 보여요. 예제 4는 음수 쪽으로 깊이 내려가는 부분을 눌러서 그렸고, 높이는 모두 줄여서 그렸어요.</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="test">2계 도함수 판정법</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>3 2계 도함수 판정법</b> 중심이 $(a,b)$인 원판에서 $f$의 2계 편도함수가 연속이고 $f_x(a,b)=0$이고 $f_y(a,b)=0$이라 하자. [즉 $(a,b)$는 $f$의 임계점이다.] $D$를 다음으로 놓자.</p>
+      $$D=D(a,b)=f_{xx}(a,b)\,f_{yy}(a,b)-\left[f_{xy}(a,b)\right]^2$$
+      <p style="margin:0 0 .2rem">그러면 다음이 성립한다.</p>
+      <ul style="margin:0">
+        <li>(a) $D>0$이고 $f_{xx}(a,b)>0$이면, $f(a,b)$는 <b>극솟값</b>이다.</li>
+        <li>(b) $D>0$이고 $f_{xx}(a,b)\lt0$이면, $f(a,b)$는 <b>극댓값</b>이다.</li>
+        <li>(c) $D\lt0$이면, $f(a,b)$는 극댓값도 극솟값도 아니다(<b>안장점</b>).</li>
+      </ul>
+    </div>
+    <ul>
+      <li><b>NOTE 1</b> $D=0$이면 이것만으로는 판단할 수 없어요. $f$는 $(a,b)$에서 극댓값 또는 극솟값을 갖든지 아니면 $(a,b)$가 $f$의 안장점일 수 있어요.</li>
+      <li><b>NOTE 2</b> $D$에 대한 식을 행렬식으로 쓰면 기억하는 데 도움이 돼요.
+        $$D=\begin{vmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{vmatrix}=f_{xx}f_{yy}-\left(f_{xy}\right)^2$$</li>
+    </ul>
+    <p>직관적으로는 이래요. $D>0$이면 $f_{xx}$와 $f_{yy}$가 같은 부호이고, 섞인 항 $f_{xy}$보다 충분히 커서 <b>모든 방향</b>으로 같은 쪽으로 휘어 있어요. 그 공통의 휨 방향을 $f_{xx}$의 부호가 알려 줘요($f_{yy}$를 봐도 같아요). $D\lt0$이면 어떤 방향으로는 위로, 어떤 방향으로는 아래로 휘어서 안장이 돼요. 예제 2에서 $f_{xx}=-2$, $f_{yy}=2$, $f_{xy}=0$이라 $D=-4\lt0$이에요.</p>
+    <figure class="plot" id="fig-ring">
+      <figcaption>임계점 $P$ 둘레로 반지름 $r$인 원을 그리고(왼쪽), 원을 한 바퀴 돌며 $f-f(P)$를 그렸어요(오른쪽). 극소면 늘 양수, 극대면 늘 음수, 안장점이면 부호가 네 번 바뀌어요. 아래에 그 점의 $D$와 $f_{xx}$도 나와요.</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="ex3">예제 3, 4</h2>
+    <div class="problem"><span class="tag">예제 3</span>$f(x,y)=x^4+y^4-4xy+1$의 극댓값, 극솟값, 안장점을 구하라.</div>
+    <h3>(i) 임계점</h3>
+    <ol class="steps">
+      <li>$f_x=4x^3-4y$, $f_y=4y^3-4x$를 0으로 놓으면 $x^3-y=0$, $y^3-x=0$이에요.</li>
+      <li>첫 식에서 $y=x^3$을 둘째 식에 넣으면
+        $$0=x^9-x=x(x^8-1)=x(x^4-1)(x^4+1)=x(x^2-1)(x^2+1)(x^4+1)$$
+        실근은 $x=0$, $1$, $-1$이에요.</li>
+      <li>그러므로 세 임계점은 $(0,0)$, $(1,1)$, $(-1,-1)$이에요.</li>
+    </ol>
+    <h3>(ii) 판정</h3>
+    <ol class="steps">
+      <li>2계 편도함수:
+        $$f_{xx}=12x^2,\qquad f_{xy}=-4,\qquad f_{yy}=12y^2,\qquad D(x,y)=f_{xx}f_{yy}-(f_{xy})^2=144x^2y^2-16$$</li>
+      <li>$(0,0)$: $D(0,0)=-16\lt0$이므로 원점은 <b>안장점</b>이에요.</li>
+      <li>$(1,1)$: $D(1,1)=128>0$이고 $f_{xx}(1,1)=12>0$이므로 $f(1,1)=-1$은 <b>극솟값</b>이에요.</li>
+      <li>$(-1,-1)$: $D(-1,-1)=128>0$이고 $f_{xx}(-1,-1)=12>0$이므로 $f(-1,-1)=-1$도 <b>극솟값</b>이에요.</li>
+    </ol>
+
+    <div class="problem"><span class="tag">예제 4</span>함수 $f(x,y)=10x^2y-5x^2-4y^2-x^4-2y^4$의 임계점을 구하고, 이를 분류하라. 또한 $f$의 그래프에서 가장 높은 점을 구하라.</div>
+    <h3>(i) 임계점</h3>
+    <ol class="steps">
+      <li>1계 편도함수:
+        $$f_x=20xy-10x-4x^3,\qquad f_y=10x^2-8y-8y^3$$</li>
+      <li>$f_x=2x(10y-5-2x^2)=0$이므로 $x=0$이거나 $10y-5-2x^2=0$이에요.</li>
+      <li>$x=0$이면 $f_y=-8y(1+y^2)=0$에서 $y=0$. 임계점 $(0,0)$.</li>
+      <li>$2x^2=10y-5$, 즉 $x^2=5y-2.5$이면 $f_y=0$에 넣어서
+        $$10(5y-2.5)-8y-8y^3=0\quad\Longrightarrow\quad4y^3-21y+12.5=0$$
+        이 삼차방정식을 수치적으로 풀면 $y\approx-2.5452$, $0.6468$, $1.8984$예요.</li>
+      <li>$x^2=5y-2.5\ge0$이어야 하니 $y\ge0.5$인 근만 쓸 수 있어요.
+        $$y\approx0.6468\ \Rightarrow\ x\approx\pm0.8567,\qquad y\approx1.8984\ \Rightarrow\ x\approx\pm2.6442$$</li>
+    </ol>
+    <h3>(ii) 판정</h3>
+    <p>$f_{xx}=20y-10-12x^2$, $f_{xy}=20x$, $f_{yy}=-8-24y^2$으로 각 임계점에서 계산하면</p>
+    <table class="vals">
+      <thead><tr><th>임계점</th><th>$f$의 값</th><th>$f_{xx}$</th><th>$D$</th><th>결론</th></tr></thead>
+      <tbody>
+        <tr><td>$(0,0)$</td><td>$0$</td><td>$-10$</td><td>$80$</td><td>극대</td></tr>
+        <tr><td>$(\pm2.6442,\ 1.8984)$</td><td>$8.4959$</td><td>$-55.93$</td><td>$2488.72$</td><td>극대</td></tr>
+        <tr><td>$(\pm0.8567,\ 0.6468)$</td><td>$-1.4847$</td><td>$-5.87$</td><td>$-187.64$</td><td>안장점</td></tr>
+      </tbody>
+    </table>
+    <p>가장 높은 점은 극댓값 중 큰 것이에요. $f$는 $x$, $y$가 커지면 $-x^4-2y^4$ 때문에 $-\infty$로 가니, 최댓값은 극댓값 가운데 있어요. 그래서 그래프에서 가장 높은 점은 약 $(\pm2.6442,\ 1.8984,\ 8.4959)$이에요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="apply">활용</h2>
+    <div class="problem"><span class="tag">예제 5</span>점 $(1,0,-2)$에서 평면 $x+2y+z=4$까지 최단거리를 구하라.</div>
+    <ol class="steps">
+      <li>임의의 점 $(x,y,z)$에서 $(1,0,-2)$까지의 거리는
+        $$d=\sqrt{(x-1)^2+y^2+(z+2)^2}$$</li>
+      <li>$(x,y,z)$가 평면 위에 있으면 $z=4-x-2y$이므로
+        $$d^2=f(x,y)=(x-1)^2+y^2+(6-x-2y)^2$$
+        제곱근을 없애도 최소가 되는 점은 같아요($d\ge0$이라 $d$가 최소이면 $d^2$도 최소).</li>
+      <li>임계점:
+        $$f_x=2(x-1)-2(6-x-2y)=4x+4y-14=0,\qquad f_y=2y-4(6-x-2y)=4x+10y-24=0$$
+        두 식을 빼면 $6y=10$이라 $y=\frac53$, $x=\frac{11}{6}$. 유일한 임계점은 $\left(\frac{11}{6},\frac53\right)$이에요.</li>
+      <li>$f_{xx}=4$, $f_{xy}=4$, $f_{yy}=10$이라 $D=40-16=24>0$, $f_{xx}>0$이므로 극소예요. 기하학적으로 최단거리가 존재하니 이것이 최소예요.</li>
+      <li>$x=\frac{11}{6}$, $y=\frac53$이면 $6-x-2y=\frac56$이므로
+        $$d=\sqrt{\left(\frac56\right)^2+\left(\frac53\right)^2+\left(\frac56\right)^2}=\sqrt{\frac{150}{36}}=\frac{5}{\sqrt6}=\frac{5\sqrt6}{6}$$</li>
+    </ol>
+    <p>가장 가까운 점은 $\left(\frac{11}{6},\frac53,\frac56\right)$이에요. 11.5의 점과 평면 사이 거리 공식 $\frac{|1+0-2-4|}{\sqrt{1+4+1}}=\frac{5}{\sqrt6}$과 같아요.</p>
+    <figure class="plot" id="fig-dist">
+      <figcaption>평면 $x+2y+z=4$ 위의 점 $Q$(파랑)가 소용돌이를 그리며 가장 가까운 점 $\left(\frac{11}{6},\frac53,\frac56\right)$(초록)으로 다가가요. $A(1,0,-2)$에서 $Q$까지의 거리가 줄어들어 최솟값 $\frac{5}{\sqrt6}\approx2.041$에 이르고, 그때 선분은 평면에 수직이에요.</figcaption>
+    </figure>
+
+    <div class="problem"><span class="tag">예제 6</span>뚜껑이 없는 직육면체 상자를 12 m² 판지로 만든다. 이 상자의 최대 부피를 구하라.</div>
+    <ol class="steps">
+      <li>상자의 가로, 세로, 높이를 $x$, $y$, $z$(m)라 하면 부피는 $V=xyz$예요.</li>
+      <li>밑면 하나와 옆면 네 개의 넓이가 12이므로 $2xz+2yz+xy=12$. $z$에 대해 풀면 $z=\dfrac{12-xy}{2(x+y)}$이고
+        $$V=xy\cdot\frac{12-xy}{2(x+y)}=\frac{12xy-x^2y^2}{2(x+y)}$$</li>
+      <li>편도함수를 계산하면
+        $$\frac{\partial V}{\partial x}=\frac{y^2(12-2xy-x^2)}{2(x+y)^2},\qquad\frac{\partial V}{\partial y}=\frac{x^2(12-2xy-y^2)}{2(x+y)^2}$$</li>
+      <li>$V$가 최대이면 $\frac{\partial V}{\partial x}=\frac{\partial V}{\partial y}=0$이고, $x=0$이나 $y=0$이면 $V=0$이므로
+        $$12-2xy-x^2=0,\qquad12-2xy-y^2=0$$
+        두 식에서 $x^2=y^2$, 즉 $x=y$($x$, $y$는 양수). 첫 식에 넣으면 $12-3x^2=0$이라 $x=2$, $y=2$, $z=\frac{12-4}{2\cdot4}=1$이에요.</li>
+      <li>이 문제는 물리적으로 최대 부피가 존재해야 하고 임계점이 하나뿐이므로, 그 점에서 최대예요. 최대 부피는
+        $$V=2\cdot2\cdot1=4\ \text{m}^3$$</li>
+    </ol>
+    <figure class="plot" id="fig-box">
+      <figcaption>왼쪽은 밑면 $x$, $y$에 따른 부피 $V(x,y)$의 등위곡선도, 오른쪽은 정사각형 밑면($x=y$)을 따라 잰 부피예요. 점을 움직이면 판지 12 m²로 만들 수 있는 높이와 부피가 아래에 나오고, $x=y=2$, $z=1$에서 부피가 4로 가장 커요.</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="abs">최댓값과 최솟값</h2>
+    <p>일변수함수에서 닫힌 구간 $[a,b]$ 위의 연속함수는 항상 최댓값과 최솟값을 가졌어요(극값 정리). 이변수에서는 구간 대신 <b>유계인 폐집합</b>이 그 역할을 해요.</p>
+    <ul>
+      <li><b>폐집합</b>(closed set): 경계점을 모두 포함하는 집합. 예를 들어 $\{(x,y)\mid x^2+y^2\le1\}$은 폐집합이지만 $\{(x,y)\mid x^2+y^2\lt1\}$은 아니에요.</li>
+      <li><b>유계집합</b>(bounded set): 어떤 원판 안에 들어가는 집합. 즉 끝없이 뻗어 나가지 않아요.</li>
+    </ul>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>8 이변수함수에 대한 극값정리</b> $f$가 $\mathbb R^2$ 안의 유계인 폐집합 $D$에서 연속이면, $f$는 $D$에 속한 어떤 점 $(x_1,y_1)$, $(x_2,y_2)$에서 최댓값 $f(x_1,y_1)$과 최솟값 $f(x_2,y_2)$를 갖는다.</p>
+    </div>
+    <p>최댓값이나 최솟값이 생기는 점은 $D$의 내부라면 극값이라 임계점이고, 아니면 $D$의 경계 위에 있어요. 그래서 다음 <b>확장된 폐구간 방법</b>을 써요.</p>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>9</b> 유계인 폐집합 $D$에서 연속인 함수 $f$의 최댓값과 최솟값을 구하려면</p>
+      <ol style="margin:0">
+        <li>$D$ 내부에 속한 $f$의 임계점에서 $f$의 값을 구한다.</li>
+        <li>$D$의 경계에서 $f$의 최댓값과 최솟값을 구한다.</li>
+        <li>1, 2단계로부터 얻은 값 중 가장 큰 값은 최댓값이고 가장 작은 값은 최솟값이다.</li>
+      </ol>
+    </div>
+
+    <div class="problem"><span class="tag">예제 7</span>직사각형 $D=\{(x,y)\mid0\le x\le3,\ 0\le y\le2\}$에서 함수 $f(x,y)=x^2-2xy+2y$의 최댓값과 최솟값을 구하라.</div>
+    <h3>1단계: 내부의 임계점</h3>
+    <p>$f$는 다항함수라 유계인 폐직사각형 $D$에서 연속이고, 정리 8에 의해 최댓값과 최솟값이 있어요. $f_x=2x-2y=0$, $f_y=-2x+2=0$에서 유일한 임계점은 $(1,1)$이고 $f(1,1)=1$이에요.</p>
+    <h3>2단계: 경계</h3>
+    <p>경계는 네 선분 $L_1$, $L_2$, $L_3$, $L_4$로 이루어져 있어요. 각 선분 위에서 $f$는 일변수함수가 돼요.</p>
+    <ol class="steps">
+      <li>$L_1$($y=0$, $0\le x\le3$): $f(x,0)=x^2$. 증가함수라 최솟값 $f(0,0)=0$, 최댓값 $f(3,0)=9$.</li>
+      <li>$L_2$($x=3$, $0\le y\le2$): $f(3,y)=9-4y$. 감소함수라 최솟값 $f(3,2)=1$, 최댓값 $f(3,0)=9$.</li>
+      <li>$L_3$($y=2$, $0\le x\le3$): $f(x,2)=x^2-4x+4=(x-2)^2$. 최솟값 $f(2,2)=0$, 최댓값 $f(0,2)=4$.</li>
+      <li>$L_4$($x=0$, $0\le y\le2$): $f(0,y)=2y$. 최솟값 $f(0,0)=0$, 최댓값 $f(0,2)=4$.</li>
+    </ol>
+    <h3>3단계: 비교</h3>
+    <p>경계에서 최솟값은 0, 최댓값은 9예요. 내부 임계점의 값 $f(1,1)=1$과 비교하면, $D$에서 $f$의 <b>최댓값은 $f(3,0)=9$</b>, <b>최솟값은 $f(0,0)=f(2,2)=0$</b>이에요.</p>
+    <figure class="plot" id="fig-rect">
+      <figcaption>왼쪽은 직사각형 $D$와 $f$의 등위곡선, 오른쪽은 점이 경계를 $(0,0)\to(3,0)\to(3,2)\to(0,2)\to(0,0)$ 순서로 한 바퀴 도는 동안의 $f$ 값이에요. 점선은 내부 임계점의 값 $f(1,1)=1$이에요. 경계 위 최댓값 9와 최솟값 0이 그대로 전체의 최댓값과 최솟값이 돼요.</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="summary">한눈에 정리</h2>
+    <div class="summary-box">
+      <ul>
+        <li>극값이면(편도함수가 존재할 때) $f_x=f_y=0$, 즉 접평면이 수평. 이런 점과 편도함수가 없는 점이 임계점.</li>
+        <li>$D=f_{xx}f_{yy}-f_{xy}^2$. $D>0$, $f_{xx}>0$: 극소 / $D>0$, $f_{xx}\lt0$: 극대 / $D\lt0$: 안장점 / $D=0$: 판정 불가.</li>
+        <li>임계점 연립방정식은 한 식을 인수분해하거나 한 변수를 소거해서 풀기(예제 3: $y=x^3$ 대입).</li>
+        <li>활용: 제약식으로 변수 하나를 소거해 이변수함수로 만든 뒤 임계점(예제 5, 6).</li>
+        <li>유계인 폐집합 $D$에서 최댓값·최솟값: 내부 임계점의 값과 경계 위의 최댓값·최솟값을 모두 비교.</li>
+      </ul>
+    </div>
+
+    <!-- ===================================================== -->
+    <h2 id="check">자가 점검</h2>
+    <p>보기를 고르면 바로 정답과 풀이가 나와요.</p>
+    <div id="quiz"></div>
+
+    <nav class="pager" aria-label="절 이동"></nav>
+  </main>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/space.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { fmt, label } = Plot;
+  const V = Space.V;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const num = (v, d) => fmt(v, d == null ? 2 : d);
+  const TAU = 2 * Math.PI;
+  const samples = (f, a, b, n) => { const out = []; for (let i = 0; i <= n; i++) out.push(f(a + (b - a) * i / n)); return out; };
+  const segHtml = (labels, aria, cls) =>
+    '<span class="seg ' + (cls || "") + '" role="group" aria-label="' + aria + '">' +
+    labels.map((l, k) => '<button type="button" data-k="' + k + '" aria-pressed="false">' + l + "</button>").join("") + "</span>";
+  function pressOne(group, btn) { group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false")); }
+  function wireSeg(api, cls, fn, first) {
+    const g = api.bar.querySelector("." + cls), bs = [...g.querySelectorAll("button")];
+    bs.forEach((b, k) => b.addEventListener("click", () => { pressOne(g, b); fn(k); }));
+    pressOne(g, bs[first || 0]);
+  }
+  function seg2(ctx, T, A, B, color, w, dash, alpha) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.globalAlpha = alpha == null ? 1 : alpha; if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(T.X(A[0]), T.Y(A[1])); ctx.lineTo(T.X(B[0]), T.Y(B[1])); ctx.stroke(); ctx.restore();
+  }
+  function path2(ctx, T, pts, color, w, alpha, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.globalAlpha = alpha == null ? 1 : alpha; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+    pts.forEach((p, i) => (i ? ctx.lineTo(T.X(p[0]), T.Y(p[1])) : ctx.moveTo(T.X(p[0]), T.Y(p[1])))); ctx.stroke(); ctx.restore();
+  }
+  function contour(f, xr, yr, n, k) {
+    const nx = Array.isArray(n) ? n[0] : n, ny = Array.isArray(n) ? n[1] : n;
+    const G = [], segs = [];
+    for (let i = 0; i <= nx; i++) { const row = []; for (let j = 0; j <= ny; j++) row.push(f(xr[0] + (xr[1] - xr[0]) * i / nx, yr[0] + (yr[1] - yr[0]) * j / ny) - k); G.push(row); }
+    const X = (i) => xr[0] + (xr[1] - xr[0]) * i / nx, Y = (j) => yr[0] + (yr[1] - yr[0]) * j / ny;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([a, b]) => G[a][b]);
+      if (v.some((x) => !isFinite(x))) continue;
+      const hit = [];
+      for (let e = 0; e < 4; e++) {
+        const a = v[e], b = v[(e + 1) % 4];
+        if ((a < 0) !== (b < 0)) { const s = a / (a - b), p = c[e], q = c[(e + 1) % 4]; hit.push([X(p[0] + (q[0] - p[0]) * s), Y(p[1] + (q[1] - p[1]) * s)]); }
+      }
+      if (hit.length === 2) segs.push([hit[0], hit[1]]);
+      else if (hit.length === 4) { segs.push([hit[0], hit[1]]); segs.push([hit[2], hit[3]]); }
+    }
+    return segs;
+  }
+  const TYPE = { min: { c: "--ok", k: "극소" }, max: { c: "--curve", k: "극대" }, saddle: { c: "--ink", k: "안장점" } };
+
+  // 예제 함수들과 임계점
+  const F3 = (x, y) => Math.pow(x, 4) + Math.pow(y, 4) - 4 * x * y + 1;
+  const F4 = (x, y) => 10 * x * x * y - 5 * x * x - 4 * y * y - Math.pow(x, 4) - 2 * Math.pow(y, 4);
+  const EX = [
+    { name: "예제 1", f: (x, y) => x * x + y * y - 2 * x - 6 * y + 14, cx: 1, cy: 3, cz: 4, zs: 0.32,
+      dom: { f: (r, a) => [1 + r * Math.cos(a), 3 + r * Math.sin(a)], u: [0, 2.2], v: [0, TAU], n: [14, 48] },
+      cps: [{ p: [1, 3], t: "min" }], zr: [0, 1.5], hess: () => [2, 0, 2], fr: { range: 2.4, center: [0, 0, 0.6] } },
+    { name: "예제 2", f: (x, y) => y * y - x * x, cx: 0, cy: 0, cz: 0, zs: 0.34,
+      dom: { f: (u, v) => [u, v], u: [-2, 2], v: [-2, 2], n: [28, 28] },
+      cps: [{ p: [0, 0], t: "saddle" }], zr: [-1.3, 1.3], hess: () => [-2, 0, 2], fr: { range: 2.4, center: [0, 0, 0] } },
+    { name: "예제 3", f: F3, cx: 0, cy: 0, cz: 0, zs: 0.3,
+      dom: { f: (r, a) => { const u = 1.85 * r * Math.cos(a), v = 0.95 * r * Math.sin(a); return [(u + v) / Math.SQRT2, (u - v) / Math.SQRT2]; }, u: [0, 1], v: [0, TAU], n: [22, 72] }, zr: [-0.3, 1.05],
+      cps: [{ p: [0, 0], t: "saddle" }, { p: [1, 1], t: "min" }, { p: [-1, -1], t: "min" }], hess: (x, y) => [12 * x * x, -4, 12 * y * y], fr: { range: 2.2, center: [0, 0, 0.45] }, view: [300, 30] },
+    { name: "예제 4", f: F4, cx: 0, cy: 0.9, cz: 0, zs: 0.2, squash: 3,
+      dom: { f: (u, v) => [u, v], u: [-3.4, 3.4], v: [-0.9, 2.7], n: [80, 44] }, zr: [-2, 1.7],
+      cps: [{ p: [0, 0], t: "max" }, { p: [2.6442, 1.8984], t: "max" }, { p: [-2.6442, 1.8984], t: "max" }, { p: [0.8567, 0.6468], t: "saddle" }, { p: [-0.8567, 0.6468], t: "saddle" }],
+      hess: (x, y) => [20 * y - 10 - 12 * x * x, 20 * x, -8 - 24 * y * y], fr: { range: 3.7, center: [0, 0, -0.1] }, view: [300, 30] },
+  ];
+
+  /* ---------- 절 머리: 봉우리와 안장의 등고선 ---------- */
+  (function () {
+    const cv = document.getElementById("hero"), ctx = cv.getContext("2d");
+    let W, H, ph = 0, start = 0, segs = null, sz = "";
+    const g = (x, y) => Math.exp(-((x + 1.1) ** 2 + y * y) * 1.4) + 0.85 * Math.exp(-((x - 1.1) ** 2 + y * y) * 1.4);
+    function size() { const d = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function draw() {
+      const C = Plot.palette(); ctx.clearRect(0, 0, W, H);
+      const sx = W / 6, sy = H / 1.9, X = (x) => W / 2 + x * sx, Y = (y) => H / 2 - y * sy;
+      if (!segs || sz !== W + "x" + H) { sz = W + "x" + H; segs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((k) => [k, contour(g, [-3, 3], [-1, 1], [120, 40], k)]); }
+      segs.forEach(([k, ss]) => { ctx.save(); ctx.strokeStyle = C.aux; ctx.globalAlpha = 0.2 + 0.6 * k; ctx.lineWidth = 1.5; ctx.beginPath(); ss.forEach((s) => { ctx.moveTo(X(s[0][0]), Y(s[0][1])); ctx.lineTo(X(s[1][0]), Y(s[1][1])); }); ctx.stroke(); ctx.restore(); });
+      const pulse = 4.5 + 1.5 * Math.sin(ph * 3);
+      Plot.dot(ctx, X(-1.1), Y(0), pulse, C.curve, C.surface);
+      Plot.dot(ctx, X(1.1), Y(0), pulse, C.curve, C.surface);
+      Plot.dot(ctx, X(0.04), Y(0), pulse, C.ink, C.surface);
+    }
+    function tick(now) { if (!start) start = now; ph = (now - start) / 1000; draw(); requestAnimationFrame(tick); }
+    size(); reduce ? draw() : requestAnimationFrame(tick);
+    if ("ResizeObserver" in window) new ResizeObserver(() => { size(); segs = null; draw(); }).observe(cv);
+  })();
+
+  /* ---------- 곡면과 임계점 ---------- */
+  (function () {
+    let ex = EX[0];
+    // squash: 아주 낮은 부분은 로그로 눌러서(음수 쪽만) 봉우리가 잘 보이게
+    const zOf = (x, y) => { let z = ex.f(x, y) - ex.cz; if (ex.squash && z < 0) z = -ex.squash * Math.log(1 - z / ex.squash); return ex.zs * z; };
+    const api = Space.mount(document.getElementById("fig-crit"), Object.assign({}, ex.fr, {
+      height: 440, axes: false, view: { az: 32, el: 24 },
+      alt: "곡면과 임계점",
+      controls: segHtml(EX.map((e) => e.name), "함수 고르기", "cr-e"),
+      draw(S) {
+        const d = ex.dom;
+        const surf = { f: (u, v) => { const q = d.f(u, v); return [q[0] - ex.cx, q[1] - ex.cy, zOf(q[0], q[1])]; }, u: d.u, v: d.v, n: d.n, color: "--aux", color2: "#e49a3c", zr: ex.zr, alpha: .7, lineAlpha: .14 };
+        S.mesh([surf]);
+        ex.cps.forEach((c) => {
+          const P = [c.p[0] - ex.cx, c.p[1] - ex.cy, zOf(c.p[0], c.p[1])], ty = TYPE[c.t];
+          S.point(P, { color: ty.c, r: 6, label: ty.k, dx: 10, dy: -10, size: 12.5 });
+        });
+      },
+      readout: () => ex.cps.map((c) => {
+        const h = ex.hess(c.p[0], c.p[1]), D = h[0] * h[2] - h[1] * h[1];
+        return "(" + num(c.p[0], c.p[0] % 1 ? 4 : 0) + ", " + num(c.p[1], c.p[1] % 1 ? 4 : 0) + "): f = " + num(ex.f(c.p[0], c.p[1]), 4) + ", D = " + num(D, 2) + ", f<sub>xx</sub> = " + num(h[0], 2) + " → <b>" + TYPE[c.t].k + "</b>";
+      }).join("<br>"),
+    }));
+    wireSeg(api, "cr-e", (k) => { ex = EX[k]; const vw = ex.view || [32, 24]; api.state.az = vw[0]; api.state.el = vw[1]; api.setFrame(ex.fr); });
+  })();
+
+  /* ---------- 임계점 둘레의 원 ---------- */
+  (function () {
+    const PTS = [
+      { name: "예제 2 (0, 0)", f: EX[1].f, p: [0, 0], t: "saddle", h: EX[1].hess, view: { x: [-1.3, 1.3], y: [-1.3, 1.3] }, ks: [-1, -0.6, -0.3, -0.1, 0.1, 0.3, 0.6, 1] },
+      { name: "예제 3 (0, 0)", f: F3, p: [0, 0], t: "saddle", h: EX[2].hess, view: { x: [-1.8, 1.8], y: [-1.8, 1.8] }, ks: [-0.8, -0.4, 0, 0.5, 1, 1.5, 2.5, 4] },
+      { name: "예제 3 (1, 1)", f: F3, p: [1, 1], t: "min", h: EX[2].hess, view: { x: [-0.2, 2], y: [-0.2, 2] }, ks: [-0.9, -0.7, -0.4, 0, 0.5, 1.5, 3] },
+      { name: "예제 4 (2.64, 1.90)", f: F4, p: [2.6442, 1.8984], t: "max", h: EX[3].hess, view: { x: [1.5, 3.8], y: [0.8, 3] }, ks: [8.3, 7.8, 7, 6, 4.5, 3, 1] },
+      { name: "예제 4 (0.86, 0.65)", f: F4, p: [0.8567, 0.6468], t: "saddle", h: EX[3].hess, view: { x: [-0.3, 2], y: [-0.4, 1.8] }, ks: [-3, -2.2, -1.8, -1.6, -1.4, -1.2, -0.8, 0] },
+    ];
+    let cur = PTS[0], cache = null;
+    const left = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, height: 300, title: "등위곡선과 반지름 r인 원", alt: "임계점 둘레의 원",
+      view: { x: [-1.3, 1.3], y: [-1.3, 1.3] }, ticks: {},
+      over(ctx, T, r, C) {
+        const v = cur.view;
+        if (!cache) cache = cur.ks.map((k) => contour(cur.f, v.x, v.y, 90, k));
+        cache.forEach((ss) => ss.forEach((s) => seg2(ctx, T, s[0], s[1], C.axis, 1.1, null, .75)));
+        const P = cur.p, f0 = cur.f(P[0], P[1]);
+        const N = 96;
+        for (let i = 0; i < N; i++) {
+          const a = TAU * i / N, b = TAU * (i + 1) / N;
+          const A = [P[0] + r * Math.cos(a), P[1] + r * Math.sin(a)], B = [P[0] + r * Math.cos(b), P[1] + r * Math.sin(b)];
+          const s = cur.f((A[0] + B[0]) / 2, (A[1] + B[1]) / 2) - f0;
+          seg2(ctx, T, A, B, s >= 0 ? C.ok : C.curve, 3.2);
+        }
+        Plot.dot(ctx, T.X(P[0]), T.Y(P[1]), 5.5, Plot.palette().get(TYPE[cur.t].c), C.surface);
+      },
+    };
+    const right = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, height: 300, title: "원을 따라 잰 f − f(P)", axisLabels: ["θ", ""], alt: "원 위에서 함숫값의 차",
+      view: { x: [-0.2, TAU + 0.3], y: [-1, 1] },
+      ticks: { x: [{ v: Math.PI / 2, label: "π/2" }, { v: Math.PI, label: "π" }, { v: 3 * Math.PI / 2, label: "3π/2" }, { v: TAU, label: "2π" }] },
+      over(ctx, T, r, C) {
+        const P = cur.p, f0 = cur.f(P[0], P[1]);
+        const pts = samples((a) => [a, cur.f(P[0] + r * Math.cos(a), P[1] + r * Math.sin(a)) - f0], 0, TAU, 240);
+        const m = Math.max(1e-9, ...pts.map((p) => Math.abs(p[1])));
+        const sc = 0.9 / m;
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const A = [pts[i][0], pts[i][1] * sc], B = [pts[i + 1][0], pts[i + 1][1] * sc];
+          seg2(ctx, T, A, B, (pts[i][1] + pts[i + 1][1]) >= 0 ? C.ok : C.curve, 2.6);
+        }
+        label(ctx, "세로 눈금: 최대 |f − f(P)| = " + fmt(m, 3), T.X(0.15), T.Y(-0.93), { size: 11.5, color: C.muted, halo: C.surface });
+      },
+    };
+    const api = Plot.mount(document.getElementById("fig-ring"), {
+      t: { min: 0.05, max: 0.7, value: 0.4, label: "r" }, duration: 6, panels: [left, right],
+      controls: segHtml(PTS.map((p) => p.name), "임계점 고르기", "rg-p"),
+      readout: (r) => {
+        const P = cur.p, f0 = cur.f(P[0], P[1]), sg = [];
+        for (let i = 0; i < 360; i++) { const a = TAU * i / 360; sg.push(cur.f(P[0] + r * Math.cos(a), P[1] + r * Math.sin(a)) - f0 >= 0); }
+        const pos = sg.filter(Boolean).length, ch = sg.filter((v, i) => v !== sg[(i + 1) % 360]).length;
+        const h = cur.h(P[0], P[1]), D = h[0] * h[2] - h[1] * h[1];
+        const pat = pos === 360 ? "원 위에서 늘 f &gt; f(P)" : pos === 0 ? "원 위에서 늘 f &lt; f(P)" : "한 바퀴 도는 동안 부호가 " + ch + "번 바뀜";
+        return "r = <b>" + num(r) + "</b> · " + pat + " · D = " + num(D, 2) + ", f<sub>xx</sub> = " + num(h[0], 2) + " → <b>" + TYPE[cur.t].k + "</b>";
+      },
+    });
+    wireSeg(api, "rg-p", (k) => { cur = PTS[k]; cache = null; left.view = cur.view; api.resize ? api.resize() : null; api.redraw(); });
+  })();
+
+  /* ---------- 예제 5: 평면까지의 최단거리 ---------- */
+  (function () {
+    const A = [1, 0, -2], F = [11 / 6, 5 / 3, 5 / 6], n = V.unit([1, 2, 1]);
+    const e1 = V.unit(V.cross(n, [0, 0, 1])), e2 = V.cross(n, e1);
+    const Q = (t) => { const s = 2.2 * (1 - t), a = 7 * t; return V.add(F, V.add(V.mul(e1, s * Math.cos(a)), V.mul(e2, s * Math.sin(a)))); };
+    Space.mount(document.getElementById("fig-dist"), {
+      range: 4, center: [1.4, 1, -0.4], height: 440, axes: [3, 3, 3], view: { az: 210, el: 22 }, negAxes: .8,
+      t: { min: 0, max: 1, value: 0.45, label: "Q", duration: 8 },
+      alt: "점에서 평면까지의 최단거리",
+      draw(S, C, api) {
+        const q = Q(api.t);
+        const pl = { f: (s, w) => V.add(F, V.add(V.mul(e1, s), V.mul(e2, w))), u: [-2.8, 2.8], v: [-2.8, 2.8], n: 6, color: "--axis", alpha: .35, lineAlpha: .25 };
+        S.mesh([pl], [
+          { pts: samples(Q, 0, 1, 200), color: "--aux", width: 1.3, alpha: .55, bias: .02 },
+          { pts: [A, F], color: "--ok", width: 2, dash: [5, 4], bias: .03, xray: .5 },
+          { pts: [A, q], color: "--aux", width: 2.6, bias: .03, xray: .5 },
+        ]);
+        S.point(A, { color: "--curve", r: 5.5, label: "A(1, 0, −2)", dx: 10, dy: 12, size: 12 });
+        S.point(F, { color: "--ok", r: 5, label: "(11/6, 5/3, 5/6)", dx: 10, dy: -10, size: 12 });
+        S.point(q, { color: "--aux", r: 5, label: "Q", dx: 8, dy: -8, size: 13 });
+        S.text(V.add(F, V.mul(e1, 2.4)), "x + 2y + z = 4", { size: 12.5, color: "--muted" });
+      },
+      readout: (api) => {
+        const q = Q(api.t), d = V.len(V.sub(q, A));
+        return "Q = (" + q.map((v) => num(v)).join(", ") + ") · |AQ| = <b>" + num(d, 4) + "</b> · 최솟값 5/√6 ≈ " + num(5 / Math.sqrt(6), 4);
+      },
+    });
+  })();
+
+  /* ---------- 예제 6: 뚜껑 없는 상자 ---------- */
+  (function () {
+    const Vf = (x, y) => (x * y >= 12 ? NaN : x * y * (12 - x * y) / (2 * (x + y)));
+    const LV = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 3.8, 3.95];
+    let cache = null;
+    const left = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "V(x, y)의 등위곡선", alt: "부피의 등위곡선도",
+      view: { x: [-0.2, 5], y: [-0.2, 5] }, ticks: { x: [1, 2, 3, 4], y: [1, 2, 3, 4] },
+      over(ctx, T, t, C) {
+        if (!cache) cache = LV.map((k) => contour(Vf, [0.02, 5], [0.02, 5], 120, k));
+        cache.forEach((ss, i) => ss.forEach((s) => seg2(ctx, T, s[0], s[1], C.aux, 1.3, null, 0.35 + 0.07 * i)));
+        path2(ctx, T, samples((x) => [x, 12 / x], 2.4, 5, 60), C.muted, 1.2, .8, [4, 4]);
+        label(ctx, "xy = 12", T.X(4.1), T.Y(3.3), { size: 11.5, color: C.muted, halo: C.surface });
+        seg2(ctx, T, [0, 0], [3.46, 3.46], C.curve, 1.2, [3, 4], .7);
+        Plot.dot(ctx, T.X(2), T.Y(2), 5, C.ok, C.surface);
+        label(ctx, "(2, 2)", T.X(2) + 8, T.Y(2) + 12, { size: 12, color: C.ok, halo: C.surface });
+        Plot.dot(ctx, T.X(t), T.Y(t), 5.5, C.curve, C.surface);
+      },
+    };
+    const right = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "x = y일 때 V = x(12 − x²)/4", axisLabels: ["x", "V"], alt: "정사각형 밑면일 때의 부피",
+      view: { x: [-0.2, 3.7], y: [-0.4, 4.8] }, ticks: { x: [1, 2, 3], y: [1, 2, 3, 4] },
+      over(ctx, T, t, C) {
+        path2(ctx, T, samples((x) => [x, x * (12 - x * x) / 4], 0, 3.46, 120), C.aux, 2.4);
+        seg2(ctx, T, [2, 0], [2, 4], C.ok, 1.2, [3, 3]);
+        Plot.dot(ctx, T.X(2), T.Y(4), 5, C.ok, C.surface);
+        label(ctx, "최대 4", T.X(2) + 8, T.Y(4) - 10, { size: 12, color: C.ok, halo: C.surface });
+        Plot.dot(ctx, T.X(t), T.Y(t * (12 - t * t) / 4), 5.5, C.curve, C.surface);
+      },
+    };
+    Plot.mount(document.getElementById("fig-box"), {
+      t: { min: 0.3, max: 3.4, value: 1.2, label: "x = y" }, duration: 8, panels: [left, right],
+      readout: (x) => {
+        const z = (12 - x * x) / (4 * x), v = x * x * z;
+        return "밑면 " + num(x) + " × " + num(x) + " · 높이 z = (12 − x²)/(4x) = <b>" + num(z, 3) + "</b> · 부피 V = <b>" + num(v, 3) + "</b> m³" + (Math.abs(x - 2) < 0.03 ? " · <b>최대</b>" : "");
+      },
+    });
+  })();
+
+  /* ---------- 예제 7: 직사각형 위의 최댓값·최솟값 ---------- */
+  (function () {
+    const f = (x, y) => x * x - 2 * x * y + 2 * y;
+    const bd = (s) => (s <= 3 ? [s, 0] : s <= 5 ? [3, s - 3] : s <= 8 ? [3 - (s - 5), 2] : [0, 2 - (s - 8)]);
+    const LV = [0.25, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8];
+    let cache = null;
+    const left = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "D와 f의 등위곡선", alt: "직사각형 영역과 등위곡선",
+      view: { x: [-0.6, 3.7], y: [-0.6, 2.6] }, ticks: { x: [1, 2, 3], y: [1, 2] },
+      over(ctx, T, s, C) {
+        ctx.save(); ctx.fillStyle = C.ok; ctx.globalAlpha = .08; ctx.fillRect(T.X(0), T.Y(2), 3 * T.sx, 2 * T.sy); ctx.restore();
+        if (!cache) cache = LV.map((k) => contour(f, [0, 3], [0, 2], 90, k));
+        cache.forEach((ss) => ss.forEach((q) => seg2(ctx, T, q[0], q[1], C.aux, 1.1, null, .55)));
+        [[[0, 0], [3, 0], "L₁", [1.5, -0.25]], [[3, 0], [3, 2], "L₂", [3.25, 1]], [[3, 2], [0, 2], "L₃", [1.5, 2.25]], [[0, 2], [0, 0], "L₄", [-0.3, 1]]].forEach(([a, b, n, lp]) => {
+          seg2(ctx, T, a, b, C.ok, 2.2);
+          label(ctx, n, T.X(lp[0]), T.Y(lp[1]), { size: 13, italic: true, color: C.ok, align: "center", halo: C.surface });
+        });
+        Plot.dot(ctx, T.X(1), T.Y(1), 4.5, C.ink, C.surface);
+        label(ctx, "(1, 1): f = 1", T.X(1) + 8, T.Y(1) - 10, { size: 11.5, color: C.ink, halo: C.surface });
+        Plot.dot(ctx, T.X(3), T.Y(0), 5, C.curve, C.surface);
+        label(ctx, "최대 9", T.X(3) + 6, T.Y(0) + 13, { size: 11.5, color: C.curve, halo: C.surface });
+        [[0, 0], [2, 2]].forEach((p) => Plot.dot(ctx, T.X(p[0]), T.Y(p[1]), 5, C.aux, C.surface));
+        label(ctx, "최소 0", T.X(2), T.Y(2) + 15, { size: 11.5, color: C.aux, align: "center", halo: C.surface });
+        const q = bd(s);
+        Plot.dot(ctx, T.X(q[0]), T.Y(q[1]), 6, C.curve, C.surface);
+      },
+    };
+    const right = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "경계를 따라 잰 f", axisLabels: ["s", "f"], alt: "경계 위의 함숫값",
+      view: { x: [-0.4, 10.4], y: [-1, 10] }, ticks: { x: [3, 5, 8, 10], y: [1, 4, 9] },
+      over(ctx, T, s, C) {
+        [[0, 3, "L₁"], [3, 5, "L₂"], [5, 8, "L₃"], [8, 10, "L₄"]].forEach(([a, b, n], i) => {
+          if (i) seg2(ctx, T, [a, -0.6], [a, 9.6], C.grid, 1);
+          label(ctx, n, T.X((a + b) / 2), T.Y(9.4), { size: 12, italic: true, color: C.ok, align: "center" });
+        });
+        seg2(ctx, T, [0, 1], [10, 1], C.ink, 1.1, [4, 4], .7);
+        path2(ctx, T, samples((u) => [u, f(...bd(u))], 0, 10, 400), C.aux, 2.4);
+        Plot.dot(ctx, T.X(3), T.Y(9), 4.5, C.curve, C.surface);
+        [0, 6, 10].forEach((u) => Plot.dot(ctx, T.X(u), T.Y(0), 4.5, C.aux, C.surface));
+        const q = bd(s);
+        Plot.dot(ctx, T.X(s), T.Y(f(q[0], q[1])), 6, C.curve, C.surface);
+      },
+    };
+    Plot.mount(document.getElementById("fig-rect"), {
+      t: { min: 0, max: 10, value: 4.2, label: "s" }, duration: 10, panels: [left, right],
+      readout: (s) => {
+        const q = bd(s), side = s <= 3 ? "L₁: f = x²" : s <= 5 ? "L₂: f = 9 − 4y" : s <= 8 ? "L₃: f = (x − 2)²" : "L₄: f = 2y";
+        return "점 (" + num(q[0]) + ", " + num(q[1]) + ") · " + side + " · f = <b>" + num(f(q[0], q[1]), 3) + "</b>";
+      },
+    });
+  })();
+
+  /* ---------- 자가 점검 ---------- */
+  (function () {
+    const R = String.raw;
+    Quiz.mount(document.getElementById("quiz"), [
+      {
+        q: R`$f(x,y)=x^2+xy+y^2-3x$의 임계점은?`,
+        choices: [R`$(2,-1)$`, R`$(1,1)$`, R`$(3,0)$`, R`$(0,0)$`],
+        answer: 0,
+        explain: R`<p>$f_x=2x+y-3=0$, $f_y=x+2y=0$에서 $x=-2y$, $-3y=3$이라 $y=-1$, $x=2$예요.</p>`,
+      },
+      {
+        q: R`임계점에서 $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=1$이면?`,
+        choices: [R`극소`, R`극대`, R`안장점`, R`판정할 수 없음`],
+        answer: 0,
+        explain: R`<p>$D=6-1=5>0$이고 $f_{xx}=2>0$이라 극소예요.</p>`,
+      },
+      {
+        q: R`임계점에서 $f_{xx}=1$, $f_{yy}=1$, $f_{xy}=3$이면?`,
+        choices: [R`극소`, R`극대`, R`안장점`, R`판정할 수 없음`],
+        answer: 2,
+        explain: R`<p>$D=1-9=-8\lt0$이라 안장점이에요. $f_{xx}$, $f_{yy}$가 둘 다 양수여도 섞인 항이 크면 안장이 될 수 있어요.</p>`,
+      },
+      {
+        q: R`$f(x,y)=x^4+y^4$의 원점에서 2계 도함수 판정법의 결과는?`,
+        choices: [R`$D=0$이라 판정할 수 없다(실제로는 극소)`, R`$D>0$이라 극소`, R`$D\lt0$이라 안장점`, R`$D>0$이라 극대`],
+        answer: 0,
+        explain: R`<p>원점에서 2계 편도함수가 모두 0이라 $D=0$이에요. 판정법으로는 알 수 없지만 $f\ge0=f(0,0)$이라 실제로는 최소예요(NOTE 1).</p>`,
+      },
+      {
+        q: R`$f(x,y)=xy$의 원점은?`,
+        choices: [R`안장점`, R`극소`, R`극대`, R`임계점이 아님`],
+        answer: 0,
+        explain: R`<p>$f_x=y$, $f_y=x$라 원점이 임계점이고, $f_{xx}=f_{yy}=0$, $f_{xy}=1$이라 $D=-1\lt0$이에요. $y=x$를 따라서는 양수, $y=-x$를 따라서는 음수예요.</p>`,
+      },
+      {
+        q: R`예제 3에서 $(1,1)$이 극소인 이유로 옳은 것은?`,
+        choices: [R`$D(1,1)=128>0$이고 $f_{xx}(1,1)=12>0$`, R`$f(1,1)=-1\lt0$`, R`$f_{xy}=-4\lt0$`, R`$f_x(1,1)=0$`],
+        answer: 0,
+        explain: R`<p>임계점인 것($f_x=f_y=0$)만으로는 부족하고, $D>0$과 $f_{xx}>0$을 함께 확인해야 해요.</p>`,
+      },
+      {
+        q: R`유계인 폐집합 $D$에서 연속함수의 최댓값을 구할 때 확인할 곳은?`,
+        choices: [R`내부의 임계점과 경계 전체`, R`내부의 임계점만`, R`경계의 꼭짓점만`, R`$D>0$인 임계점만`],
+        answer: 0,
+        explain: R`<p>최댓값은 내부의 임계점이나 경계 위에서 생겨요. 예제 7에서는 최댓값 9가 경계의 $(3,0)$에서 나왔어요.</p>`,
+      },
+      {
+        q: R`예제 6에서 판지가 $27\ \text{m}^2$라면 최대 부피는? (같은 방법으로 $x=y$, $z=\frac x2$가 나와요.)`,
+        choices: [R`$13.5\ \text{m}^3$`, R`$9\ \text{m}^3$`, R`$27\ \text{m}^3$`, R`$6\ \text{m}^3$`],
+        answer: 0,
+        explain: R`<p>$z=\frac x2$, $x=y$를 넓이식 $2xz+2yz+xy=27$에 넣으면 $3x^2=27$, $x=3$, $z=1.5$라 $V=3\cdot3\cdot1.5=13.5$예요.</p>`,
+      },
+    ]);
+  })();
+})();
+</script>
+</body>
+</html>

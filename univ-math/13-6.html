@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.6 방향도함수와 기울기 벡터</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-section="13.6">
+<div class="shell">
+  <nav class="side" aria-label="이 절의 목차">
+    <a class="home" href="index.html">전체 목차로</a>
+    <ol>
+      <li><a href="#dir">방향도함수</a></li>
+      <li><a href="#thm">계산 공식 · 예제 2</a></li>
+      <li><a href="#grad">기울기 벡터 · 예제 3, 4</a></li>
+      <li><a href="#three">삼변수함수 · 예제 5</a></li>
+      <li><a href="#max">최대 변화율 · 예제 6, 7</a></li>
+      <li><a href="#tplane">등위곡면의 접평면 · 예제 8, 9</a></li>
+      <li><a href="#meaning">기울기 벡터의 의미</a></li>
+      <li><a href="#summary">한눈에 정리</a></li>
+      <li><a href="#check">자가 점검</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="chapter">13장 편미분</p>
+      <h1><span class="num">13.6</span>방향도함수와 기울기 벡터</h1>
+      <canvas id="hero" aria-hidden="true"></canvas>
+    </header>
+
+    <p class="lede">편미분 $f_x$, $f_y$는 동쪽과 북쪽, 딱 두 방향으로만 걸어 본 기울기예요. 산비탈에 서 있으면 북동쪽이든 남서쪽이든 어느 방향으로도 걸을 수 있죠. 이 절에서는 <b>임의의 방향</b>으로의 변화율(방향도함수)을 구하고, 그 모든 정보를 벡터 하나(기울기 벡터 $\nabla f$)에 담아요. $\nabla f$는 가장 가파르게 올라가는 방향을 가리키고, 등위곡선에 수직이에요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="dir">방향도함수</h2>
+    <p>$z=f(x,y)$이면 편미분계수 $f_x$와 $f_y$는 다음과 같이 정의된다는 것을 상기하자.</p>
+    $$f_x(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h},\qquad f_y(x_0,y_0)=\lim_{h\to0}\frac{f(x_0,y_0+h)-f(x_0,y_0)}{h} \tag{1}$$
+    <p>이것은 $x$축과 $y$축 방향, 즉 단위벡터 $\mathbf i$와 $\mathbf j$ 방향으로 $z$의 변화율을 나타내요. 이제 임의의 단위벡터 $\mathbf u=\langle a,b\rangle$ 방향으로 $(x_0,y_0)$에서 $z$의 변화율을 찾아봐요.</p>
+    <ol class="steps">
+      <li>$z=f(x,y)$의 그래프인 곡면 $S$ 위의 점 $P(x_0,y_0,z_0)$, $z_0=f(x_0,y_0)$을 생각해요.</li>
+      <li>$\mathbf u$ 방향으로 $P$를 지나는 수직평면이 곡면 $S$와 만나서 이루는 곡선을 $C$라 해요. 점 $P$에서 $C$에 대한 접선 $T$의 기울기가 $\mathbf u$ 방향에서 $z$의 변화율이에요.</li>
+      <li>$Q(x,y,z)$가 $C$ 위의 또 다른 점이고 $P'$, $Q'$이 $xy$평면 위로 $P$, $Q$의 사영이면 $\overrightarrow{P'Q'}$은 $\mathbf u$에 평행해서 어떤 스칼라 $h$에 대해
+        $$\overrightarrow{P'Q'}=h\mathbf u=\langle ha,hb\rangle,\qquad x=x_0+ha,\quad y=y_0+hb$$</li>
+      <li>그러므로
+        $$\frac{\Delta z}{h}=\frac{z-z_0}{h}=\frac{f(x_0+ha,\ y_0+hb)-f(x_0,y_0)}{h}$$
+        이고, $h\to0$일 때 극한을 취하면 $\mathbf u$ 방향으로 (거리에 관한) $z$의 변화율을 얻어요.</li>
+    </ol>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>2 정의</b> $(x_0,y_0)$에서 단위벡터 $\mathbf u=\langle a,b\rangle$ 방향으로 $f$의 <b>방향도함수</b>(directional derivative)는 이 극한이 존재하면 다음과 같이 정의된다.</p>
+      $$D_{\mathbf u}f(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+ha,\ y_0+hb)-f(x_0,y_0)}{h}$$
+    </div>
+    <p>정의 2를 식 1과 비교해 보면, $\mathbf u=\mathbf i=\langle1,0\rangle$이면 $D_{\mathbf i}f=f_x$, $\mathbf u=\mathbf j=\langle0,1\rangle$이면 $D_{\mathbf j}f=f_y$예요. 다시 말하면 $x$와 $y$에 관한 편도함수는 방향도함수의 특별한 경우예요.</p>
+    <div class="exam"><strong>핵심.</strong> $\mathbf u$는 반드시 <b>단위벡터</b>여야 해요. $h$가 $xy$평면에서 실제로 움직인 거리가 되어야 “거리당 변화율”이 되거든요. 방향이 $\mathbf v$로 주어지면 먼저 $\mathbf u=\frac{\mathbf v}{|\mathbf v|}$로 바꿔요.</div>
+
+    <!-- ===================================================== -->
+    <h2 id="thm">계산 공식</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>3 정리</b> $f$가 $x$와 $y$의 미분가능한 함수이면, $f$는 임의의 단위벡터 $\mathbf u=\langle a,b\rangle$ 방향으로 방향도함수를 가지며 다음과 같다.</p>
+      $$D_{\mathbf u}f(x,y)=f_x(x,y)\,a+f_y(x,y)\,b$$
+    </div>
+    <h3>증명</h3>
+    <ol class="steps">
+      <li>함수 $g$를 일변수 $h$의 함수 $g(h)=f(x_0+ha,\ y_0+hb)$로 정의해요. 도함수의 정의에 의해
+        $$g'(0)=\lim_{h\to0}\frac{g(h)-g(0)}{h}=\lim_{h\to0}\frac{f(x_0+ha,\ y_0+hb)-f(x_0,y_0)}{h}=D_{\mathbf u}f(x_0,y_0) \tag{4}$$</li>
+      <li>한편 $x=x_0+ha$, $y=y_0+hb$라 두면 $g(h)=f(x,y)$이고, 연쇄법칙(13.5 경우 1)으로
+        $$g'(h)=\frac{\partial f}{\partial x}\frac{dx}{dh}+\frac{\partial f}{\partial y}\frac{dy}{dh}=f_x(x,y)\,a+f_y(x,y)\,b$$</li>
+      <li>$h=0$을 대입하면 $x=x_0$, $y=y_0$이고
+        $$g'(0)=f_x(x_0,y_0)\,a+f_y(x_0,y_0)\,b \tag{5}$$</li>
+      <li>식 4와 5를 비교하면 $D_{\mathbf u}f(x_0,y_0)=f_x(x_0,y_0)\,a+f_y(x_0,y_0)\,b$.</li>
+    </ol>
+    <p>단위벡터 $\mathbf u$가 양의 $x$축과 각도 $\theta$를 이루면 $\mathbf u=\langle\cos\theta,\sin\theta\rangle$로 쓸 수 있고, 정리 3의 식은 다음과 같아요.</p>
+    $$D_{\mathbf u}f(x,y)=f_x(x,y)\cos\theta+f_y(x,y)\sin\theta \tag{6}$$
+
+    <div class="problem"><span class="tag">예제 2</span>$f(x,y)=x^3-3xy+4y^2$이고 단위벡터 $\mathbf u$가 각도 $\theta=\frac\pi6$으로 주어질 때, 방향도함수 $D_{\mathbf u}f(x,y)$를 구하라. $D_{\mathbf u}f(1,2)$의 값은 얼마인가?</div>
+    <ol class="steps">
+      <li>$f_x=3x^2-3y$, $f_y=-3x+8y$이고 $\cos\frac\pi6=\frac{\sqrt3}{2}$, $\sin\frac\pi6=\frac12$.</li>
+      <li>식 6에 의해
+        $$D_{\mathbf u}f(x,y)=(3x^2-3y)\frac{\sqrt3}{2}+(-3x+8y)\frac12=\frac12\left[3\sqrt3\,x^2-3x+\left(8-3\sqrt3\right)y\right]$$</li>
+      <li>$(1,2)$를 대입하면
+        $$D_{\mathbf u}f(1,2)=\frac12\left[3\sqrt3-3+\left(8-3\sqrt3\right)(2)\right]=\frac{13-3\sqrt3}{2}\approx3.902$$</li>
+    </ol>
+    <p>방향도함수 $D_{\mathbf u}f(1,2)$는 $\mathbf u$ 방향으로 $(1,2,0)$을 지나는 수직평면과 곡면 $z=f(x,y)$가 만나서 이루는 곡선에 대한 접선의 기울기를 나타내요.</p>
+    <figure class="plot" id="fig-dir">
+      <figcaption>예제 2의 곡면을 점 $(1,2)$ 둘레만 잘라서 그렸어요. 각도 $\theta$를 바꾸면 수직평면(회색)이 돌아가고, 그 평면이 곡면을 자른 곡선(검정)과 $P$에서의 접선(빨강)이 바뀌어요. 바닥의 파란 화살표가 방향 $\mathbf u$, 초록 화살표가 기울기 벡터 $\nabla f$의 방향이에요(높이는 줄여서 그렸어요).</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="grad">기울기 벡터</h2>
+    <p>정리 3으로부터 미분가능한 함수의 방향도함수는 두 벡터의 내적으로 쓸 수 있어요.</p>
+    $$D_{\mathbf u}f(x,y)=f_x(x,y)\,a+f_y(x,y)\,b=\langle f_x(x,y),\ f_y(x,y)\rangle\cdot\langle a,b\rangle=\langle f_x(x,y),\ f_y(x,y)\rangle\cdot\mathbf u \tag{7}$$
+    <p>이 내적의 첫 번째 벡터는 방향도함수를 계산할 때뿐만 아니라 다른 많은 상황에서도 나타나요. 그래서 $f$의 기울기라는 특별한 이름을 붙이고, 기호 $\operatorname{grad}f$ 또는 $\nabla f$(“델 $f$”라고 읽어요)로 표기해요.</p>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>8 정의</b> $f$가 두 변수 $x$와 $y$의 함수이면 $f$의 <b>기울기</b>(gradient)는 다음과 같이 정의되는 벡터함수 $\nabla f$이다.</p>
+      $$\nabla f(x,y)=\langle f_x(x,y),\ f_y(x,y)\rangle=\frac{\partial f}{\partial x}\mathbf i+\frac{\partial f}{\partial y}\mathbf j$$
+    </div>
+    <p>이 기호로 식 7을 다시 쓰면</p>
+    <div class="summary-box">
+      $$D_{\mathbf u}f(x,y)=\nabla f(x,y)\cdot\mathbf u \tag{9}$$
+    </div>
+    <p>단위벡터 $\mathbf u$ 방향으로의 방향도함수는 <b>$\mathbf u$ 위로 기울기 벡터의 스칼라 사영</b>이에요(11.3의 $\operatorname{comp}_{\mathbf u}\nabla f$).</p>
+
+    <div class="problem"><span class="tag">예제 3</span>$f(x,y)=\sin x+e^{xy}$이면 $\nabla f(x,y)$와 $\nabla f(0,1)$을 구하라.</div>
+    $$\nabla f(x,y)=\langle f_x,\ f_y\rangle=\langle\cos x+ye^{xy},\ xe^{xy}\rangle,\qquad\nabla f(0,1)=\langle1+1,\ 0\rangle=\langle2,0\rangle$$
+
+    <div class="problem"><span class="tag">예제 4</span>벡터 $\mathbf v=2\mathbf i+5\mathbf j$의 방향으로 점 $(2,-1)$에서의 함수 $f(x,y)=x^2y^3-4y$의 방향도함수를 구하라.</div>
+    <ol class="steps">
+      <li>기울기 벡터:
+        $$\nabla f(x,y)=2xy^3\,\mathbf i+(3x^2y^2-4)\,\mathbf j,\qquad\nabla f(2,-1)=-4\mathbf i+8\mathbf j$$</li>
+      <li>$\mathbf v$는 단위벡터가 아니에요. $|\mathbf v|=\sqrt{29}$이므로
+        $$\mathbf u=\frac{\mathbf v}{|\mathbf v|}=\frac{2}{\sqrt{29}}\mathbf i+\frac{5}{\sqrt{29}}\mathbf j$$</li>
+      <li>식 9에 의해
+        $$D_{\mathbf u}f(2,-1)=\nabla f(2,-1)\cdot\mathbf u=\frac{(-4)(2)+(8)(5)}{\sqrt{29}}=\frac{32}{\sqrt{29}}$$</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="three">삼변수함수</h2>
+    <p>비슷한 방법으로 삼변수함수에서도 방향도함수를 정의할 수 있어요. $D_{\mathbf u}f(x,y,z)$는 단위벡터 $\mathbf u$ 방향으로 함수의 변화율로 해석할 수 있어요.</p>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>10 정의</b> $(x_0,y_0,z_0)$에서 단위벡터 $\mathbf u=\langle a,b,c\rangle$ 방향으로 $f$의 방향도함수는 이 극한이 존재하면 다음과 같이 정의된다.</p>
+      $$D_{\mathbf u}f(x_0,y_0,z_0)=\lim_{h\to0}\frac{f(x_0+ha,\ y_0+hb,\ z_0+hc)-f(x_0,y_0,z_0)}{h}$$
+    </div>
+    <p>벡터 기호를 이용하면 방향도함수에 대한 두 정의(2와 10)를 다음과 같이 한꺼번에 쓸 수 있어요. 여기서 $\mathbf x_0$은 $\langle x_0,y_0\rangle$ 또는 $\langle x_0,y_0,z_0\rangle$이에요.</p>
+    $$D_{\mathbf u}f(\mathbf x_0)=\lim_{h\to0}\frac{f(\mathbf x_0+h\mathbf u)-f(\mathbf x_0)}{h} \tag{11}$$
+    <p>$f(x,y,z)$가 미분가능하고 $\mathbf u=\langle a,b,c\rangle$이면, 정리 3의 증명과 같은 방법으로</p>
+    $$D_{\mathbf u}f(x,y,z)=f_x(x,y,z)\,a+f_y(x,y,z)\,b+f_z(x,y,z)\,c \tag{12}$$
+    <p>이고, 삼변수함수에 대한 기울기 벡터를</p>
+    $$\nabla f(x,y,z)=\langle f_x,\ f_y,\ f_z\rangle=\frac{\partial f}{\partial x}\mathbf i+\frac{\partial f}{\partial y}\mathbf j+\frac{\partial f}{\partial z}\mathbf k \tag{13}$$
+    <p>로 정의하면, 이변수함수처럼 다음과 같이 쓸 수 있어요.</p>
+    <div class="summary-box">
+      $$D_{\mathbf u}f(x,y,z)=\nabla f(x,y,z)\cdot\mathbf u \tag{14}$$
+    </div>
+
+    <div class="problem"><span class="tag">예제 5</span>$f(x,y,z)=x\sin yz$일 때 (a) $f$의 기울기 벡터와 (b) $\mathbf v=\mathbf i+2\mathbf j-\mathbf k$ 방향으로 $(1,3,0)$에서 $f$의 방향도함수를 구하라.</div>
+    <h3>(a)</h3>
+    $$\nabla f(x,y,z)=\langle f_x,\ f_y,\ f_z\rangle=\langle\sin yz,\ xz\cos yz,\ xy\cos yz\rangle$$
+    <h3>(b)</h3>
+    <ol class="steps">
+      <li>$(1,3,0)$에서 $\nabla f(1,3,0)=\langle\sin0,\ 0,\ 3\cos0\rangle=\langle0,0,3\rangle$.</li>
+      <li>$|\mathbf v|=\sqrt{1+4+1}=\sqrt6$이므로 $\mathbf u=\frac{1}{\sqrt6}\mathbf i+\frac{2}{\sqrt6}\mathbf j-\frac{1}{\sqrt6}\mathbf k$.</li>
+      <li>식 14에 의해
+        $$D_{\mathbf u}f(1,3,0)=\nabla f(1,3,0)\cdot\mathbf u=3\left(-\frac{1}{\sqrt6}\right)=-\sqrt{\frac32}$$</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="max">방향도함수의 최대화</h2>
+    <p>주어진 점에서 가능한 모든 방향으로의 방향도함수를 생각해 봐요. 이것은 모든 방향에서 $f$의 변화율을 알려 줘요. 그러면 <b>어느 방향에서 $f$의 변화가 가장 빠른가?</b> 그리고 <b>변화율의 최댓값은 얼마인가?</b></p>
+    <div class="summary-box">
+      <p style="margin:0"><b>15 정리</b> $f$가 미분가능한 이변수 또는 삼변수함수라고 가정하자. 방향도함수 $D_{\mathbf u}f(\mathbf x)$의 최댓값은 $|\nabla f(\mathbf x)|$이고, 이것은 벡터 $\mathbf u$의 방향이 기울기 벡터 $\nabla f(\mathbf x)$와 일치할 때 생긴다.</p>
+    </div>
+    <h3>증명</h3>
+    <p>식 9(또는 14)와 내적의 성질(11.3)에 의해, $\theta$를 $\nabla f$와 $\mathbf u$ 사이의 각이라 하면</p>
+    $$D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\,|\mathbf u|\cos\theta=|\nabla f|\cos\theta$$
+    <p>이에요. $\cos\theta$의 최댓값은 $\theta=0$일 때의 1이므로, $D_{\mathbf u}f$의 최댓값은 $|\nabla f|$이고 $\mathbf u$가 $\nabla f$와 같은 방향일 때 생겨요.</p>
+    <p>같은 식에서 두 가지를 더 읽을 수 있어요. $\theta=\pi$, 즉 $-\nabla f$ 방향일 때 가장 빨리 감소하고(변화율 $-|\nabla f|$), $\theta=\frac\pi2$, 즉 $\nabla f$에 수직인 방향으로는 변화율이 0이에요. 변화율이 0인 방향은 등위곡선을 따라가는 방향이에요.</p>
+
+    <div class="problem"><span class="tag">예제 6</span>(a) $f(x,y)=xe^y$일 때, 점 $P(2,0)$으로부터 $Q\left(\frac12,2\right)$ 방향으로 $f$의 변화율을 구하라.<br>(b) 어느 방향에서 $f$는 최대 변화율을 갖는가? 그 변화율의 최댓값은 얼마인가?</div>
+    <h3>(a)</h3>
+    <ol class="steps">
+      <li>$\nabla f(x,y)=\langle e^y,\ xe^y\rangle$이므로 $\nabla f(2,0)=\langle1,2\rangle$.</li>
+      <li>$\overrightarrow{PQ}=\langle-1.5,\ 2\rangle$이고 $|\overrightarrow{PQ}|=2.5$이므로 단위벡터는 $\mathbf u=\left\langle-\frac35,\ \frac45\right\rangle$.</li>
+      <li>$$D_{\mathbf u}f(2,0)=\nabla f(2,0)\cdot\mathbf u=\langle1,2\rangle\cdot\left\langle-\frac35,\frac45\right\rangle=-\frac35+\frac85=1$$</li>
+    </ol>
+    <h3>(b)</h3>
+    <p>정리 15에 따라 $f$는 기울기 벡터 $\nabla f(2,0)=\langle1,2\rangle$ 방향에서 가장 빨리 증가하고, 최대 변화율은 $|\nabla f(2,0)|=|\langle1,2\rangle|=\sqrt5$예요.</p>
+    <figure class="plot" id="fig-grad">
+      <figcaption>왼쪽은 $f(x,y)=xe^y$의 등위곡선도와 점 $P(2,0)$이에요. 방향 $\mathbf u$(빨강)를 돌리면 오른쪽에 $D_{\mathbf u}f=|\nabla f|\cos\theta$ 그래프 위의 점이 움직여요. $\mathbf u$가 $\nabla f$(초록)와 겹칠 때 최대 $\sqrt5$, 등위곡선에 접할 때 0이에요. 점선 화살표는 예제의 $Q$ 방향이고, 그때 값이 1이에요.</figcaption>
+    </figure>
+
+    <div class="problem"><span class="tag">예제 7</span>공간 안의 점 $(x,y,z)$에서 온도가 $T(x,y,z)=\dfrac{80}{1+x^2+2y^2+3z^2}$으로 주어진다고 하자. 여기서 $T$의 단위는 °C이고, $x$, $y$, $z$의 단위는 m이다. 점 $(1,1,-2)$에서 온도가 가장 빨리 증가하는 방향은 어디인가? 그리고 증가율의 최댓값은 얼마인가?</div>
+    <ol class="steps">
+      <li>$T$의 기울기 벡터는
+        $$\nabla T=-\frac{160x}{(1+x^2+2y^2+3z^2)^2}\mathbf i-\frac{320y}{(1+x^2+2y^2+3z^2)^2}\mathbf j-\frac{480z}{(1+x^2+2y^2+3z^2)^2}\mathbf k=\frac{160}{(1+x^2+2y^2+3z^2)^2}\left(-x\mathbf i-2y\mathbf j-3z\mathbf k\right)$$</li>
+      <li>점 $(1,1,-2)$에서 $1+1+2+12=16$이므로
+        $$\nabla T(1,1,-2)=\frac{160}{256}\left(-\mathbf i-2\mathbf j+6\mathbf k\right)=\frac58\left(-\mathbf i-2\mathbf j+6\mathbf k\right)$$</li>
+      <li>정리 15에 따라 온도는 $-\mathbf i-2\mathbf j+6\mathbf k$ 방향, 즉 단위벡터 $\frac{-\mathbf i-2\mathbf j+6\mathbf k}{\sqrt{41}}$ 방향에서 가장 빨리 증가해요.</li>
+      <li>증가율의 최댓값은 기울기 벡터의 길이예요.
+        $$|\nabla T(1,1,-2)|=\frac58\left|-\mathbf i-2\mathbf j+6\mathbf k\right|=\frac58\sqrt{41}\approx4\ ^\circ\text{C/m}$$</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="tplane">등위곡면에 대한 접평면</h2>
+    <p>$S$가 방정식 $F(x,y,z)=k$인 곡면, 즉 삼변수함수 $F$의 등위곡면이라 해요. $P(x_0,y_0,z_0)$을 $S$ 위의 점이라 하고, $C$는 $P$를 지나고 $S$에 놓여 있는 임의의 곡선 $\mathbf r(t)=\langle x(t),y(t),z(t)\rangle$이라 해요. $t_0$을 $P$에 대응하는 매개변숫값, 즉 $\mathbf r(t_0)=\langle x_0,y_0,z_0\rangle$이라 하면</p>
+    <ol class="steps">
+      <li>$C$가 $S$ 위에 있으므로 임의의 점 $(x(t),y(t),z(t))$는 $S$의 방정식을 만족해요.
+        $$F(x(t),\ y(t),\ z(t))=k \tag{16}$$</li>
+      <li>$x$, $y$, $z$가 $t$의 미분가능한 함수이고 $F$도 미분가능하면, 연쇄법칙으로 양변을 미분해서
+        $$\frac{\partial F}{\partial x}\frac{dx}{dt}+\frac{\partial F}{\partial y}\frac{dy}{dt}+\frac{\partial F}{\partial z}\frac{dz}{dt}=0,\qquad\text{즉}\qquad\nabla F\cdot\mathbf r'(t)=0 \tag{17}$$</li>
+      <li>특히 $t=t_0$일 때
+        $$\nabla F(x_0,y_0,z_0)\cdot\mathbf r'(t_0)=0 \tag{18}$$</li>
+    </ol>
+    <p>식 18은 $P$에서 기울기 벡터 $\nabla F(x_0,y_0,z_0)$이 $P$를 지나고 $S$에 놓여 있는 <b>임의의 곡선</b>의 접선벡터 $\mathbf r'(t_0)$에 항상 수직임을 말해요. 그래서 $\nabla F(x_0,y_0,z_0)\ne\mathbf 0$이면 $P$에서 등위곡면 $F(x,y,z)=k$에 대한 <b>접평면</b>은 $P$를 지나고 법선벡터 $\nabla F(x_0,y_0,z_0)$을 갖는 평면으로 정의해요.</p>
+    <div class="summary-box">
+      $$F_x(x_0,y_0,z_0)(x-x_0)+F_y(x_0,y_0,z_0)(y-y_0)+F_z(x_0,y_0,z_0)(z-z_0)=0 \tag{19}$$
+    </div>
+    <p>$P$를 지나고 접평면에 수직인 직선을 $P$에서 곡면 $S$에 대한 <b>법선</b>(normal line)이라 해요. 법선의 방향은 $\nabla F(x_0,y_0,z_0)$이고, 11.5의 대칭방정식으로 쓰면</p>
+    <div class="summary-box">
+      $$\frac{x-x_0}{F_x(x_0,y_0,z_0)}=\frac{y-y_0}{F_y(x_0,y_0,z_0)}=\frac{z-z_0}{F_z(x_0,y_0,z_0)} \tag{20}$$
+    </div>
+
+    <div class="problem"><span class="tag">예제 8</span>점 $(-2,1,-3)$에서 타원면 $\dfrac{x^2}{4}+y^2+\dfrac{z^2}{9}=3$에 대한 접평면과 법선의 방정식을 구하라.</div>
+    <ol class="steps">
+      <li>타원면은 $F(x,y,z)=\frac{x^2}{4}+y^2+\frac{z^2}{9}$의 등위곡면($k=3$)이에요.
+        $$F_x=\frac x2,\quad F_y=2y,\quad F_z=\frac{2z}{9}\qquad\Longrightarrow\qquad F_x(-2,1,-3)=-1,\quad F_y(-2,1,-3)=2,\quad F_z(-2,1,-3)=-\frac23$$</li>
+      <li>식 19에 의해 접평면은
+        $$-1(x+2)+2(y-1)-\frac23(z+3)=0\quad\Longrightarrow\quad3x-6y+2z+18=0$$</li>
+      <li>식 20에 의해 법선의 대칭방정식은
+        $$\frac{x+2}{-1}=\frac{y-1}{2}=\frac{z+3}{-\frac23}$$</li>
+    </ol>
+    <figure class="plot" id="fig-ellip">
+      <figcaption>타원면과 그 위의 점에서의 접평면(주황), 법선(빨강), 기울기 벡터 $\nabla F$(초록)예요. 슬라이더로 점을 타원면을 따라 옮길 수 있어요. 처음 위치가 예제 8의 점 $(-2,1,-3)$이에요. 법선은 언제나 $\nabla F$ 방향이에요.</figcaption>
+    </figure>
+
+    <p>곡면 $S$의 방정식이 $z=f(x,y)$ 형태로 주어진 특별한 경우에는 $F(x,y,z)=f(x,y)-z=0$으로 놓고, $S$를 ($k=0$인) $F$의 등위곡면으로 볼 수 있어요. 그러면</p>
+    $$F_x(x_0,y_0,z_0)=f_x(x_0,y_0),\qquad F_y(x_0,y_0,z_0)=f_y(x_0,y_0),\qquad F_z(x_0,y_0,z_0)=-1$$
+    <p>이므로 식 19는 다음과 같이 되고, 13.4의 접평면 공식과 같아요.</p>
+    $$f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)-(z-z_0)=0$$
+
+    <div class="problem"><span class="tag">예제 9</span>점 $(1,1,3)$에서 곡면 $z=2x^2+y^2$에 대한 접평면을 구하라.</div>
+    <ol class="steps">
+      <li>$f(x,y)=2x^2+y^2$이라 하면 $f_x(1,1)=4$, $f_y(1,1)=2$.</li>
+      <li>위 식에 의해 $4(x-1)+2(y-1)-(z-3)=0$, 즉 $z=4x+2y-3$. 13.4 예제 1과 같은 결과예요.</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="meaning">기울기 벡터의 의미</h2>
+    <p>$f$를 미분가능한 이변수 또는 삼변수 함수라 하고 $\nabla f(\mathbf x)\ne\mathbf 0$이라 해요.</p>
+    <ul>
+      <li>단위벡터 $\mathbf u$ 방향으로 $\mathbf x$에서의 방향도함수는 $D_{\mathbf u}f(\mathbf x)=\nabla f(\mathbf x)\cdot\mathbf u$예요.</li>
+      <li>$\nabla f(\mathbf x)$는 $\mathbf x$에서 $f$의 <b>최대 증가율의 방향</b>을 나타내고, 최대 변화율은 $|\nabla f(\mathbf x)|$예요.</li>
+      <li>$\nabla f(\mathbf x)$는 $\mathbf x$를 통과하는 $f$의 <b>등위곡면 또는 등위곡선에 수직</b>이에요.</li>
+    </ul>
+    <p>산의 등고선 지도로 생각하면, 어느 지점에서든 가장 가파르게 오르는 길은 등고선에 수직인 방향이에요. 그래서 등고선을 수직으로 가로지르며 가는 길이 최대 경사 경로가 돼요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="summary">한눈에 정리</h2>
+    <div class="summary-box">
+      <ul>
+        <li>방향도함수 $D_{\mathbf u}f(\mathbf x_0)=\displaystyle\lim_{h\to0}\frac{f(\mathbf x_0+h\mathbf u)-f(\mathbf x_0)}{h}$, $\mathbf u$는 단위벡터.</li>
+        <li>기울기 벡터 $\nabla f=\langle f_x,f_y\rangle$ 또는 $\langle f_x,f_y,f_z\rangle$, 계산은 $D_{\mathbf u}f=\nabla f\cdot\mathbf u$.</li>
+        <li>최대 변화율 $|\nabla f|$, 방향은 $\nabla f$. 최소는 $-|\nabla f|$, $\nabla f$에 수직인 방향의 변화율은 0.</li>
+        <li>등위곡면 $F=k$의 접평면: $\nabla F(P)\cdot\langle x-x_0,y-y_0,z-z_0\rangle=0$, 법선 방향은 $\nabla F(P)$.</li>
+        <li>$z=f(x,y)$이면 $F=f(x,y)-z$로 놓아 13.4의 접평면 공식을 다시 얻음.</li>
+      </ul>
+    </div>
+
+    <!-- ===================================================== -->
+    <h2 id="check">자가 점검</h2>
+    <p>보기를 고르면 바로 정답과 풀이가 나와요.</p>
+    <div id="quiz"></div>
+
+    <nav class="pager" aria-label="절 이동"></nav>
+  </main>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/space.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { fmt, label, arrowHead } = Plot;
+  const V = Space.V;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const num = (v, d) => fmt(v, d == null ? 2 : d);
+  const TAU = 2 * Math.PI;
+  const PLANE = "#e49a3c";
+  const samples = (f, a, b, n) => { const out = []; for (let i = 0; i <= n; i++) out.push(f(a + (b - a) * i / n)); return out; };
+  function seg2(ctx, T, A, B, color, w, dash, alpha) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.globalAlpha = alpha == null ? 1 : alpha; if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(T.X(A[0]), T.Y(A[1])); ctx.lineTo(T.X(B[0]), T.Y(B[1])); ctx.stroke(); ctx.restore();
+  }
+  function arrow2(ctx, T, A, B, color, w, dash) {
+    seg2(ctx, T, A, B, color, w || 2.4, dash);
+    const ang = Math.atan2(T.Y(B[1]) - T.Y(A[1]), T.X(B[0]) - T.X(A[0]));
+    arrowHead(ctx, T.X(B[0]), T.Y(B[1]), ang, 9, color);
+  }
+  function path2(ctx, T, pts, color, w, alpha, dash) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.globalAlpha = alpha == null ? 1 : alpha; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+    pts.forEach((p, i) => (i ? ctx.lineTo(T.X(p[0]), T.Y(p[1])) : ctx.moveTo(T.X(p[0]), T.Y(p[1])))); ctx.stroke(); ctx.restore();
+  }
+  function contour(f, xr, yr, n, k) {
+    const nx = Array.isArray(n) ? n[0] : n, ny = Array.isArray(n) ? n[1] : n;
+    const G = [], segs = [];
+    for (let i = 0; i <= nx; i++) { const row = []; for (let j = 0; j <= ny; j++) row.push(f(xr[0] + (xr[1] - xr[0]) * i / nx, yr[0] + (yr[1] - yr[0]) * j / ny) - k); G.push(row); }
+    const X = (i) => xr[0] + (xr[1] - xr[0]) * i / nx, Y = (j) => yr[0] + (yr[1] - yr[0]) * j / ny;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], v = c.map(([a, b]) => G[a][b]);
+      if (v.some((x) => !isFinite(x))) continue;
+      const hit = [];
+      for (let e = 0; e < 4; e++) {
+        const a = v[e], b = v[(e + 1) % 4];
+        if ((a < 0) !== (b < 0)) { const s = a / (a - b), p = c[e], q = c[(e + 1) % 4]; hit.push([X(p[0] + (q[0] - p[0]) * s), Y(p[1] + (q[1] - p[1]) * s)]); }
+      }
+      if (hit.length === 2) segs.push([hit[0], hit[1]]);
+      else if (hit.length === 4) { segs.push([hit[0], hit[1]]); segs.push([hit[2], hit[3]]); }
+    }
+    return segs;
+  }
+
+  /* ---------- 절 머리: 등고선을 수직으로 가로지르는 화살표 ---------- */
+  (function () {
+    const cv = document.getElementById("hero"), ctx = cv.getContext("2d");
+    let W, H, ph = 0.4, start = 0;
+    function size() { const d = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function draw() {
+      const C = Plot.palette(); ctx.clearRect(0, 0, W, H);
+      const cx = W * 0.5, cy = H * 0.62;
+      for (let k = 1; k <= 7; k++) {
+        ctx.save(); ctx.strokeStyle = C.aux; ctx.globalAlpha = 0.18 + 0.07 * (7 - k); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(cx, cy, k * W * 0.065, k * H * 0.12, 0, 0, TAU); ctx.stroke(); ctx.restore();
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = ph + i * TAU / 6, r = 2.5 + 2.5 * ((ph * 0.4 + i * 0.17) % 1);
+        const x = cx + Math.cos(a) * r * W * 0.065, y = cy + Math.sin(a) * r * H * 0.12;
+        const nx = Math.cos(a) / (W * 0.065), ny = Math.sin(a) / (H * 0.12), L = Math.hypot(nx, ny), ux = -nx / L, uy = -ny / L;
+        ctx.save(); ctx.strokeStyle = C.ok; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ux * 26, y + uy * 26); ctx.stroke(); ctx.restore();
+        Plot.arrowHead(ctx, x + ux * 26, y + uy * 26, Math.atan2(uy, ux), 7, C.ok);
+        Plot.dot(ctx, x, y, 3.5, C.ink, C.surface);
+      }
+    }
+    function tick(now) { if (!start) start = now; ph = 0.4 + (now - start) / 6000; draw(); requestAnimationFrame(tick); }
+    size(); reduce ? draw() : requestAnimationFrame(tick);
+    if ("ResizeObserver" in window) new ResizeObserver(() => { size(); draw(); }).observe(cv);
+  })();
+
+  /* ---------- 예제 2: 방향을 돌리며 자르기 ---------- */
+  (function () {
+    const f = (x, y) => x * x * x - 3 * x * y + 4 * y * y, x0 = 1, y0 = 2, z0 = f(x0, y0), fx = -3, fy = 13, zs = 0.06, R = 1.1, FL = -1.1;
+    const Z = (dx, dy) => zs * (f(x0 + dx, y0 + dy) - z0);
+    Space.mount(document.getElementById("fig-dir"), {
+      range: 1.75, center: [0, 0, -0.1], height: 440, axes: false, view: { az: 225, el: 26 },
+      t: { min: 0, max: TAU, value: Math.PI / 6, label: "θ", duration: 12 },
+      alt: "방향을 바꾸며 자른 곡선과 방향도함수",
+      draw(S, C, api) {
+        const th = api.t, u = [Math.cos(th), Math.sin(th), 0], D = fx * u[0] + fy * u[1];
+        S.poly([[-R, -R, FL], [R, -R, FL], [R, R, FL], [-R, R, FL]], { fill: "--axis", alpha: .07, stroke: "--axis", strokeAlpha: .35 });
+        const surf = { f: (r, a) => [r * Math.cos(a), r * Math.sin(a), Z(r * Math.cos(a), r * Math.sin(a))], u: [0, R], v: [0, TAU], n: [14, 56], color: "--aux", alpha: .55, lineAlpha: .14 };
+        const vp = { f: (s, w) => [s * u[0], s * u[1], w], u: [-R, R], v: [FL, 1.4], n: [2, 2], color: "--axis", alpha: .22, lines: false };
+        const curve = samples((s) => [s * u[0], s * u[1], Z(s * u[0], s * u[1])], -R, R, 120);
+        const tv = V.unit([u[0], u[1], zs * D]), L = 0.75;
+        S.mesh([surf, vp], [{ pts: curve, color: "--ink", width: 2.6, bias: .04, xray: .35 }, { pts: [V.mul(tv, -L), V.mul(tv, L)], color: "--curve", width: 3, bias: .07, xray: .5 }]);
+        S.line([0, 0, FL], [0, 0, 0], { color: "--muted", width: 1, dash: [3, 4] });
+        const g = V.unit([fx, fy, 0]);
+        S.arrow([0, 0, FL], V.add([0, 0, FL], V.mul(g, 0.95)), { color: "--ok", width: 2.6, label: "∇f", labelT: 1.15, size: 14 });
+        S.arrow([0, 0, FL], V.add([0, 0, FL], V.mul(u, 0.8)), { color: "--aux", width: 2.6, label: "u", labelT: 1.2, size: 15, math: true });
+        S.point([0, 0, FL], { color: "--ink", r: 3, ring: false, label: "(1, 2)", dx: -14, dy: 14, size: 11.5 });
+        S.point([0, 0, 0], { color: "--curve", r: 5.5, label: "P", dx: 10, dy: -10, size: 14 });
+      },
+      readout: (api) => {
+        const th = api.t, c = Math.cos(th), s = Math.sin(th), D = fx * c + fy * s;
+        return "θ = <b>" + num(th) + "</b> (" + num(th * 180 / Math.PI, 0) + "°) · u = ⟨" + num(c) + ", " + num(s) + "⟩ · D<sub>u</sub>f(1, 2) = (−3)(" + num(c) + ") + (13)(" + num(s) + ") = <b>" + num(D, 3) + "</b>" +
+          "<br>최대 |∇f| = √178 ≈ 13.342 (∇f 방향, θ ≈ " + num(Math.atan2(13, -3) * 180 / Math.PI, 1) + "°)";
+      },
+    });
+  })();
+
+  /* ---------- 예제 6: 방향을 돌리면 변하는 변화율 ---------- */
+  (function () {
+    const f = (x, y) => x * Math.exp(y), P = [2, 0], G = [1, 2], gN = Math.sqrt(5), phi = Math.atan2(2, 1), thQ = Math.atan2(2, -1.5);
+    const LV = [0.5, 1, 1.5, 2, 3, 4, 6, 8, 12, 16];
+    let segsCache = null;
+    const left = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "f(x, y) = xe<sup>y</sup>의 등위곡선", alt: "등위곡선도와 방향",
+      view: { x: [-0.3, 3.8], y: [-1.6, 2.5] }, ticks: { x: [1, 2, 3], y: [-1, 1, 2] },
+      over(ctx, T, th, C) {
+        if (!segsCache) segsCache = LV.map((k) => contour(f, [-0.3, 3.8], [-1.6, 2.5], 110, k));
+        segsCache.forEach((ss, i) => ss.forEach((s) => seg2(ctx, T, s[0], s[1], LV[i] === 2 ? C.aux : C.axis, LV[i] === 2 ? 2 : 1.1, null, LV[i] === 2 ? .9 : .6)));
+        label(ctx, "xeʸ = 2", T.X(3.05), T.Y(-0.32), { size: 12, color: C.aux, halo: C.surface });
+        const Q = [0.5, 2.0];
+        seg2(ctx, T, P, Q, C.muted, 1.2, [4, 4]);
+        Plot.dot(ctx, T.X(Q[0]), T.Y(Q[1]), 4.5, C.muted, C.surface);
+        label(ctx, "Q", T.X(Q[0]) + 8, T.Y(Q[1]) - 8, { size: 13, italic: true, color: C.muted, halo: C.surface });
+        const s = 0.9;
+        arrow2(ctx, T, P, [P[0] + G[0] / gN * s * 1.3, P[1] + G[1] / gN * s * 1.3], C.ok, 2.6);
+        label(ctx, "∇f", T.X(P[0] + G[0] / gN * 1.25) + 8, T.Y(P[1] + G[1] / gN * 1.25), { size: 14, color: C.ok, halo: C.surface });
+        const u = [Math.cos(th), Math.sin(th)];
+        arrow2(ctx, T, P, [P[0] + u[0] * s, P[1] + u[1] * s], C.curve, 2.6);
+        label(ctx, "u", T.X(P[0] + u[0] * (s + 0.15)), T.Y(P[1] + u[1] * (s + 0.15)), { size: 15, italic: true, math: true, color: C.curve, align: "center", halo: C.surface });
+        Plot.dot(ctx, T.X(P[0]), T.Y(P[1]), 5, C.ink, C.surface);
+        label(ctx, "P", T.X(P[0]) + 8, T.Y(P[1]) + 12, { size: 13, italic: true, color: C.ink, halo: C.surface });
+      },
+    };
+    const right = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, title: "D<sub>u</sub>f(2, 0) = |∇f| cos(θ − φ)", axisLabels: ["θ", ""], alt: "각도에 따른 방향도함수",
+      view: { x: [-0.2, TAU + 0.3], y: [-2.7, 2.9] },
+      ticks: { x: [{ v: Math.PI / 2, label: "π/2" }, { v: Math.PI, label: "π" }, { v: 3 * Math.PI / 2, label: "3π/2" }, { v: TAU, label: "2π" }], y: [-2, -1, 1, 2] },
+      over(ctx, T, th, C) {
+        seg2(ctx, T, [0, gN], [TAU, gN], C.ok, 1, [4, 4], .8);
+        seg2(ctx, T, [0, -gN], [TAU, -gN], C.ok, 1, [4, 4], .8);
+        label(ctx, "√5", T.X(0.08), T.Y(gN) - 9, { size: 12, color: C.ok, halo: C.surface });
+        path2(ctx, T, samples((a) => [a, gN * Math.cos(a - phi)], 0, TAU, 200), C.aux, 2.4);
+        seg2(ctx, T, [phi, 0], [phi, gN], C.ok, 1.4, [3, 3]);
+        Plot.dot(ctx, T.X(phi), T.Y(gN), 4.5, C.ok, C.surface);
+        Plot.dot(ctx, T.X(thQ), T.Y(1), 4.5, C.muted, C.surface);
+        label(ctx, "Q 방향: 1", T.X(thQ) + 8, T.Y(1) - 10, { size: 11.5, color: C.muted, halo: C.surface });
+        const v = gN * Math.cos(th - phi);
+        seg2(ctx, T, [th, 0], [th, v], C.curve, 1.4, [3, 3]);
+        Plot.dot(ctx, T.X(th), T.Y(v), 6, C.curve, C.surface);
+      },
+    };
+    Plot.mount(document.getElementById("fig-grad"), {
+      t: { min: 0, max: TAU, value: 2.2, label: "θ" }, duration: 10, panels: [left, right],
+      readout: (th) => {
+        const u = [Math.cos(th), Math.sin(th)], D = G[0] * u[0] + G[1] * u[1];
+        return "θ = <b>" + num(th * 180 / Math.PI, 0) + "°</b> · u = ⟨" + num(u[0]) + ", " + num(u[1]) + "⟩ · D<sub>u</sub>f = ⟨1, 2⟩·u = <b>" + num(D, 3) + "</b>" +
+          (Math.abs(th - phi) < 0.05 ? " · <b>최대</b>(u가 ∇f 방향)" : Math.abs(Math.abs(th - phi) - Math.PI / 2) < 0.05 || Math.abs(th - phi - 3 * Math.PI / 2) < 0.05 ? " · 0 (등위곡선 방향)" : "");
+      },
+    });
+  })();
+
+  /* ---------- 예제 8: 타원면의 접평면과 법선 ---------- */
+  (function () {
+    const A = 2 * Math.sqrt(3), B = Math.sqrt(3), Cz = 3 * Math.sqrt(3);
+    const phi = Math.acos(-1 / Math.sqrt(3));          // 예제 점의 위도
+    const pt = (th) => [A * Math.sin(phi) * Math.cos(th), B * Math.sin(phi) * Math.sin(th), Cz * Math.cos(phi)];
+    const grad = (p) => [p[0] / 2, 2 * p[1], 2 * p[2] / 9];
+    Space.mount(document.getElementById("fig-ellip"), {
+      range: 6.2, center: [0, 0, -0.6], height: 460, axes: [4.6, 3, 6.4], view: { az: 160, el: 8 }, negAxes: .8,
+      t: { min: 0, max: TAU, value: 3 * Math.PI / 4, label: "점", duration: 12 },
+      alt: "타원면과 접평면, 법선",
+      draw(S, C, api) {
+        const P = pt(api.t), g = grad(P), n = V.unit(g);
+        const e1 = V.unit(V.cross(n, Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = V.cross(n, e1);
+        const ell = { f: (th, ph) => [A * Math.sin(ph) * Math.cos(th), B * Math.sin(ph) * Math.sin(th), Cz * Math.cos(ph)], u: [0, TAU], v: [0.0001, Math.PI], n: [48, 28], color: "--aux", alpha: .5, lineAlpha: .14 };
+        const pl = { f: (s, w) => V.add(P, V.add(V.mul(e1, s), V.mul(e2, w))), u: [-2.4, 2.4], v: [-2.4, 2.4], n: 6, color: PLANE, alpha: .55, lineAlpha: .25 };
+        S.mesh([ell, pl], [{ pts: [V.add(P, V.mul(n, -3)), V.add(P, V.mul(n, 3.6))], color: "--curve", width: 2.8, bias: .02, xray: .45 }]);
+        S.arrow(P, V.add(P, V.mul(g, 1.2)), { color: "--ok", width: 3, label: "∇F", labelT: 1.15, size: 14 });
+        S.point(P, { color: "--ink", r: 5, label: "P(" + num(P[0], 1) + ", " + num(P[1], 1) + ", " + num(P[2], 1) + ")", dx: 10, dy: 14, size: 12 });
+      },
+      readout: (api) => {
+        const P = pt(api.t), g = grad(P);
+        const eq = (num(g[0], 3) + "(x − " + num(P[0]) + ") + " + num(g[1], 3) + "(y − " + num(P[1]) + ") + " + num(g[2], 3) + "(z − " + num(P[2]) + ") = 0").replace(/− −/g, "+ ").replace(/\+ −/g, "− ");
+        return "P = (" + P.map((v) => num(v)).join(", ") + ") · ∇F(P) = ⟨" + g.map((v) => num(v, 3)).join(", ") + "⟩<br>접평면: " + eq;
+      },
+    });
+  })();
+
+  /* ---------- 자가 점검 ---------- */
+  (function () {
+    const R = String.raw;
+    Quiz.mount(document.getElementById("quiz"), [
+      {
+        q: R`$f(x,y)=x^2y$의 $(1,2)$에서 $\mathbf u=\left\langle\frac35,\frac45\right\rangle$ 방향의 방향도함수는?`,
+        choices: [R`$\frac{16}{5}$`, R`$\frac{12}{5}$`, R`$4$`, R`$\frac{8}{5}$`],
+        answer: 0,
+        explain: R`<p>$\nabla f=\langle2xy,\ x^2\rangle=\langle4,1\rangle$. $4\cdot\frac35+1\cdot\frac45=\frac{16}{5}$이에요.</p>`,
+      },
+      {
+        q: R`$\nabla f(P)=\langle3,4\rangle$일 때, $P$에서 $f$의 최대 변화율은?`,
+        choices: [R`$5$`, R`$7$`, R`$\frac{3}{4}$`, R`$25$`],
+        answer: 0,
+        explain: R`<p>최대 변화율은 $|\nabla f|=\sqrt{9+16}=5$, 방향은 $\langle3,4\rangle$이에요.</p>`,
+      },
+      {
+        q: R`$\nabla f(P)=\langle3,4\rangle$일 때, 변화율이 0인 방향은?`,
+        choices: [R`$\langle-4,3\rangle$ 방향`, R`$\langle3,4\rangle$ 방향`, R`$\langle-3,-4\rangle$ 방향`, R`$\langle1,1\rangle$ 방향`],
+        answer: 0,
+        explain: R`<p>$\nabla f$에 수직인 방향이에요. $\langle3,4\rangle\cdot\langle-4,3\rangle=0$이고, 이 방향은 $P$를 지나는 등위곡선의 접선 방향이에요.</p>`,
+      },
+      {
+        q: R`$f(x,y)=xy$에서 $\mathbf v=\langle1,1\rangle$ 방향으로 $(3,1)$에서의 방향도함수는?`,
+        choices: [R`$2\sqrt2$`, R`$4$`, R`$\sqrt2$`, R`$4\sqrt2$`],
+        answer: 0,
+        explain: R`<p>$\nabla f(3,1)=\langle1,3\rangle$, $\mathbf u=\frac{1}{\sqrt2}\langle1,1\rangle$. $\frac{1+3}{\sqrt2}=2\sqrt2$예요. $\mathbf v$를 단위벡터로 바꾸지 않으면 4로 틀려요.</p>`,
+      },
+      {
+        q: R`$f(x,y,z)=x^2+y^2+z^2$의 $(1,2,2)$에서 기울기 벡터는?`,
+        choices: [R`$\langle2,4,4\rangle$`, R`$\langle1,2,2\rangle$`, R`$\langle2,2,2\rangle$`, R`$9$`],
+        answer: 0,
+        explain: R`<p>$\nabla f=\langle2x,2y,2z\rangle$이라 $\langle2,4,4\rangle$이에요. 원점에서 바깥쪽을 향하고, 구면(등위곡면)에 수직이에요.</p>`,
+      },
+      {
+        q: R`구면 $x^2+y^2+z^2=9$ 위의 점 $(1,2,2)$에서 접평면의 방정식은?`,
+        choices: [R`$x+2y+2z=9$`, R`$x+2y+2z=0$`, R`$2x+4y+4z=9$`, R`$x+y+z=5$`],
+        answer: 0,
+        explain: R`<p>법선벡터 $\nabla F=\langle2,4,4\rangle\parallel\langle1,2,2\rangle$. $1(x-1)+2(y-2)+2(z-2)=0$, 즉 $x+2y+2z=9$예요.</p>`,
+      },
+      {
+        q: R`$D_{\mathbf u}f$의 최솟값과 그 방향은?`,
+        choices: [R`$-|\nabla f|$, $-\nabla f$ 방향`, R`$0$, $\nabla f$에 수직인 방향`, R`$-|\nabla f|$, $\nabla f$ 방향`, R`$0$, $-\nabla f$ 방향`],
+        answer: 0,
+        explain: R`<p>$D_{\mathbf u}f=|\nabla f|\cos\theta$에서 $\theta=\pi$일 때 $-|\nabla f|$로 가장 작아요. 가장 빨리 내려가는 방향이에요.</p>`,
+      },
+      {
+        q: R`곡면 $z=f(x,y)$를 등위곡면 $F(x,y,z)=0$으로 볼 때 알맞은 $F$와 그 법선벡터는?`,
+        choices: [R`$F=f(x,y)-z$, $\langle f_x,f_y,-1\rangle$`, R`$F=f(x,y)+z$, $\langle f_x,f_y,1\rangle$`, R`$F=f(x,y)$, $\langle f_x,f_y,0\rangle$`, R`$F=z$, $\langle0,0,1\rangle$`],
+        answer: 0,
+        explain: R`<p>$F=f(x,y)-z$이면 $F_z=-1$이라 법선벡터가 $\langle f_x,f_y,-1\rangle$이고, 접평면 공식이 13.4와 같아져요.</p>`,
+      },
+    ]);
+  })();
+})();
+</script>
+</body>
+</html>

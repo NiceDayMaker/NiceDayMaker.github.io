@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.5 연쇄법칙</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-section="13.5">
+<div class="shell">
+  <nav class="side" aria-label="이 절의 목차">
+    <a class="home" href="index.html">전체 목차로</a>
+    <ol>
+      <li><a href="#recall">일변수 연쇄법칙</a></li>
+      <li><a href="#case1">경우 1 · 예제 1, 2</a></li>
+      <li><a href="#tree">나무 그림</a></li>
+      <li><a href="#case2">경우 2 · 예제 3</a></li>
+      <li><a href="#general">일반 형태 · 예제 4, 5</a></li>
+      <li><a href="#ex6">예제 6</a></li>
+      <li><a href="#ex7">예제 7 · 2계 편도함수</a></li>
+      <li><a href="#implicit">음함수 미분법 · 예제 8, 9</a></li>
+      <li><a href="#summary">한눈에 정리</a></li>
+      <li><a href="#check">자가 점검</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="chapter">13장 편미분</p>
+      <h1><span class="num">13.5</span>연쇄법칙</h1>
+      <canvas id="hero" aria-hidden="true"></canvas>
+    </header>
+
+    <p class="lede">$z$가 $x$, $y$에 달려 있고, 그 $x$, $y$가 다시 $t$에 달려 있으면 결국 $z$도 $t$에 달려 있어요. 이때 $t$가 변하면 $z$는 <b>$x$를 거쳐서도, $y$를 거쳐서도</b> 변해요. 연쇄법칙은 이 여러 경로의 변화율을 모두 더하라고 말해요. 경로를 빠뜨리지 않는 것이 이 절의 전부예요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="recall">일변수 연쇄법칙</h2>
+    <p>$y=f(x)$이고 $x=g(t)$이며 $f$와 $g$가 미분가능한 함수이면, $y$는 간접적으로 $t$에 관해 미분가능한 함수이고 다음이 성립해요.</p>
+    <div class="summary-box">
+      $$\frac{dy}{dt}=\frac{dy}{dx}\,\frac{dx}{dt} \tag{1}$$
+    </div>
+    <p>경로가 $t\to x\to y$ 하나뿐이라 곱 하나로 끝나요. 변수가 많아지면 경로가 여러 갈래가 되고, 갈래마다 곱을 만들어 더하게 돼요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="case1">연쇄법칙 (경우 1)</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>2 연쇄법칙(경우 1)</b> $z=f(x,y)$가 $x$와 $y$에 관해 미분가능한 함수, $x=g(t)$와 $y=h(t)$가 모두 $t$에 관해 미분가능한 함수라고 가정하자. 그러면 $z$는 $t$에 관해 미분가능한 함수이고 다음이 성립한다.</p>
+      $$\frac{dz}{dt}=\frac{\partial f}{\partial x}\frac{dx}{dt}+\frac{\partial f}{\partial y}\frac{dy}{dt}$$
+    </div>
+    <p>이유는 13.4의 미분가능성에서 바로 나와요. $t$가 $\Delta t$만큼 변하면 $x$, $y$가 $\Delta x$, $\Delta y$만큼 변하고</p>
+    $$\Delta z=\frac{\partial f}{\partial x}\Delta x+\frac{\partial f}{\partial y}\Delta y+\varepsilon_1\Delta x+\varepsilon_2\Delta y$$
+    <p>예요. 양변을 $\Delta t$로 나누고 $\Delta t\to0$으로 보내면 $\frac{\Delta x}{\Delta t}\to\frac{dx}{dt}$, $\frac{\Delta y}{\Delta t}\to\frac{dy}{dt}$이고 $\varepsilon_1,\varepsilon_2\to0$이라 위 식이 돼요.</p>
+    <p>기하학적으로는 이래요. 점 $(x(t),y(t))$는 $xy$평면 위의 곡선을 따라 움직이고, $z=f(x(t),y(t))$는 그 곡선 바로 위 곡면의 높이예요. $\frac{dz}{dt}$는 그 높이가 변하는 속도이고, 곡면의 두 기울기 $f_x$, $f_y$에 각 방향의 속도 $x'$, $y'$을 곱해 더한 것이에요.</p>
+
+    <div class="problem"><span class="tag">예제 1</span>$x=\sin2t$, $y=\cos t$, $z=x^2y+3xy^4$일 때 $t=0$에서 $\dfrac{dz}{dt}$를 구하라.</div>
+    <ol class="steps">
+      <li>편도함수와 $t$에 대한 도함수를 각각 구해요.
+        $$\frac{\partial z}{\partial x}=2xy+3y^4,\qquad\frac{\partial z}{\partial y}=x^2+12xy^3,\qquad\frac{dx}{dt}=2\cos2t,\qquad\frac{dy}{dt}=-\sin t$$</li>
+      <li>연쇄법칙으로
+        $$\frac{dz}{dt}=(2xy+3y^4)(2\cos2t)+(x^2+12xy^3)(-\sin t)$$</li>
+      <li>$t=0$이면 $x=\sin0=0$, $y=\cos0=1$이므로
+        $$\left.\frac{dz}{dt}\right|_{t=0}=(0+3)(2\cos0)+(0+0)(-\sin0)=6$$</li>
+    </ol>
+    <p>$x$, $y$를 $t$로 바꿔 넣지 않고 $x$, $y$, $t$가 섞인 채로 두었다가 마지막에 값을 대입하면 계산이 훨씬 짧아요.</p>
+    <figure class="plot" id="fig-curve">
+      <figcaption>예제 1의 곡면 $z=x^2y+3xy^4$ 위를 점이 움직여요. 바닥의 점선은 $xy$평면에서의 경로 $(\sin2t,\cos t)$, 곡면 위 곡선은 그 위의 높이를 따라간 것이에요. 빨간 선은 그 순간의 진행 방향이고, 아래에 연쇄법칙으로 계산한 $\frac{dz}{dt}$가 나와요(높이는 줄여서 그렸어요).</figcaption>
+    </figure>
+
+    <div class="problem"><span class="tag">예제 2</span>이상기체 1 mol에서 압력 $P$(kPa), 부피 $V$(L), 온도 $T$(K)의 관계는 $PV=8.31T$로 주어진다. 온도가 300 K이고 온도변화율이 0.1 K/s, 부피가 100 L이고 부피변화율이 0.2 L/s일 때, 압력 $P$의 변화율을 구하라.</div>
+    <ol class="steps">
+      <li>$t$가 경과된 시간(초)을 나타내면, 주어진 순간에 $T=300$, $\frac{dT}{dt}=0.1$, $V=100$, $\frac{dV}{dt}=0.2$예요. 그리고
+        $$P=8.31\frac TV$$</li>
+      <li>연쇄법칙에 따라
+        $$\frac{dP}{dt}=\frac{\partial P}{\partial T}\frac{dT}{dt}+\frac{\partial P}{\partial V}\frac{dV}{dt}=\frac{8.31}{V}\frac{dT}{dt}-\frac{8.31T}{V^2}\frac{dV}{dt}$$
+        $$=\frac{8.31}{100}(0.1)-\frac{8.31(300)}{100^2}(0.2)=0.00831-0.04986=-0.04155$$</li>
+      <li>압력은 약 0.042 kPa/s의 비율로 <b>감소</b>해요.</li>
+    </ol>
+    <p>온도가 오르면 압력이 오르고, 부피가 늘면 압력이 내려가요. 두 효과가 반대 방향이고, 이 순간에는 부피 효과가 6배쯤 커서 압력이 내려가요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="tree">나무 그림</h2>
+    <p>변수가 많아지면 어떤 항을 더해야 하는지 헷갈려요. 이럴 때 <b>나무 그림</b>(tree diagram)을 그려요.</p>
+    <ul>
+      <li>맨 위에 종속변수($z$), 그 아래에 중간변수($x$, $y$), 맨 아래에 독립변수($s$, $t$)를 놓고 의존 관계를 선으로 이어요.</li>
+      <li>각 선에는 위 변수를 아래 변수로 편미분한 것($\frac{\partial z}{\partial x}$, $\frac{\partial x}{\partial s}$ 등)을 적어요.</li>
+      <li>$\frac{\partial z}{\partial s}$를 구하려면 <b>맨 위에서 $s$까지 가는 경로를 전부</b> 찾아, 경로마다 선 위의 도함수를 곱하고 그 곱들을 더해요.</li>
+    </ul>
+    <figure class="plot" id="fig-tree">
+      <figcaption>경우를 고르고 구하려는 도함수를 고르면, 해당하는 경로가 빨갛게 표시되고 아래에 경로마다 곱한 항을 더한 식이 나와요. 재생하면 점이 각 경로를 따라 내려가요.</figcaption>
+    </figure>
+
+    <!-- ===================================================== -->
+    <h2 id="case2">연쇄법칙 (경우 2)</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>3 연쇄법칙(경우 2)</b> $z=f(x,y)$가 $x$와 $y$에 관해 미분가능한 함수이고, $x=g(s,t)$와 $y=h(s,t)$가 모두 $s$와 $t$에 관해 미분가능한 함수라고 가정하자. 그러면 다음이 성립한다.</p>
+      $$\frac{\partial z}{\partial s}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial s},\qquad\frac{\partial z}{\partial t}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial t}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial t}$$
+    </div>
+    <p>$\frac{\partial z}{\partial s}$를 구할 때는 $t$를 고정해요. 그러면 $x$, $y$는 $s$만의 함수가 되어 경우 1이 그대로 적용돼요. 그래서 $\frac{dx}{dt}$ 자리에 $\frac{\partial x}{\partial s}$가 들어가요.</p>
+
+    <div class="problem"><span class="tag">예제 3</span>$z=e^x\sin y$, $x=st^2$, $y=s^2t$일 때 $\dfrac{\partial z}{\partial s}$, $\dfrac{\partial z}{\partial t}$를 구하라.</div>
+    <ol class="steps">
+      <li>필요한 편도함수:
+        $$\frac{\partial z}{\partial x}=e^x\sin y,\quad\frac{\partial z}{\partial y}=e^x\cos y,\quad\frac{\partial x}{\partial s}=t^2,\quad\frac{\partial x}{\partial t}=2st,\quad\frac{\partial y}{\partial s}=2st,\quad\frac{\partial y}{\partial t}=s^2$$</li>
+      <li>경우 2를 적용하면
+        $$\frac{\partial z}{\partial s}=(e^x\sin y)(t^2)+(e^x\cos y)(2st)=t^2e^{st^2}\sin(s^2t)+2st\,e^{st^2}\cos(s^2t)$$</li>
+      <li>같은 방법으로
+        $$\frac{\partial z}{\partial t}=(e^x\sin y)(2st)+(e^x\cos y)(s^2)=2st\,e^{st^2}\sin(s^2t)+s^2e^{st^2}\cos(s^2t)$$</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="general">연쇄법칙 (일반 형태)</h2>
+    <div class="summary-box">
+      <p style="margin:0 0 .3rem"><b>4 연쇄법칙(일반 형태)</b> $u$는 $n$개의 변수 $x_1,x_2,\dots,x_n$의 미분가능한 함수이고, 각 $x_j$는 $m$개의 변수 $t_1,t_2,\dots,t_m$의 미분가능한 함수라 가정하자. 그러면 $u$는 $t_1,t_2,\dots,t_m$의 함수이고, $i=1,2,\dots,m$에 대해 다음이 성립한다.</p>
+      $$\frac{\partial u}{\partial t_i}=\frac{\partial u}{\partial x_1}\frac{\partial x_1}{\partial t_i}+\frac{\partial u}{\partial x_2}\frac{\partial x_2}{\partial t_i}+\cdots+\frac{\partial u}{\partial x_n}\frac{\partial x_n}{\partial t_i}$$
+    </div>
+    <p>항의 개수는 중간변수의 개수 $n$이에요. 나무 그림으로 보면 맨 위에서 $t_i$까지 가는 경로가 중간변수마다 하나씩, 모두 $n$개 있어요.</p>
+
+    <div class="problem"><span class="tag">예제 4</span>다음 경우에 대한 연쇄법칙을 쓰자.<br>$w=f(x,y,z,t)$, $x=x(u,v)$, $y=y(u,v)$, $z=z(u,v)$, $t=t(u,v)$</div>
+    <ol class="steps">
+      <li>$n=4$, $m=2$인 일반 형태예요. 나무 그림에서 $w$ 아래에 $x$, $y$, $z$, $t$ 네 갈래, 각각 아래에 $u$, $v$가 있어요.</li>
+      <li>$u$로 가는 경로 4개를 모두 더하면
+        $$\frac{\partial w}{\partial u}=\frac{\partial w}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial w}{\partial y}\frac{\partial y}{\partial u}+\frac{\partial w}{\partial z}\frac{\partial z}{\partial u}+\frac{\partial w}{\partial t}\frac{\partial t}{\partial u}$$</li>
+      <li>$v$에 대해서도 마찬가지로
+        $$\frac{\partial w}{\partial v}=\frac{\partial w}{\partial x}\frac{\partial x}{\partial v}+\frac{\partial w}{\partial y}\frac{\partial y}{\partial v}+\frac{\partial w}{\partial z}\frac{\partial z}{\partial v}+\frac{\partial w}{\partial t}\frac{\partial t}{\partial v}$$</li>
+    </ol>
+
+    <div class="problem"><span class="tag">예제 5</span>$x=rse^t$, $y=rs^2e^{-t}$, $z=r^2s\sin t$이고 $u=x^4y+y^2z^3$이면 $r=2$, $s=1$, $t=0$일 때 $\dfrac{\partial u}{\partial s}$의 값을 구하라.</div>
+    <ol class="steps">
+      <li>나무 그림에서 $u$에서 $s$까지 가는 경로는 $x$, $y$, $z$를 거치는 3개예요.
+        $$\frac{\partial u}{\partial s}=\frac{\partial u}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial u}{\partial y}\frac{\partial y}{\partial s}+\frac{\partial u}{\partial z}\frac{\partial z}{\partial s}=(4x^3y)(re^t)+(x^4+2yz^3)(2rse^{-t})+(3y^2z^2)(r^2\sin t)$$</li>
+      <li>$r=2$, $s=1$, $t=0$이면 $x=2$, $y=2$, $z=0$이에요.</li>
+      <li>대입하면
+        $$\frac{\partial u}{\partial s}=(4\cdot8\cdot2)(2)+(16+0)(4)+(0)(0)=128+64=192$$</li>
+    </ol>
+
+    <!-- ===================================================== -->
+    <h2 id="ex6">예제 6</h2>
+    <div class="problem"><span class="tag">예제 6</span>$g(s,t)=f(s^2-t^2,\ t^2-s^2)$이고 $f$가 미분가능할 때, $g$가 방정식 $t\dfrac{\partial g}{\partial s}+s\dfrac{\partial g}{\partial t}=0$을 만족함을 보여라.</div>
+    <ol class="steps">
+      <li>$x=s^2-t^2$, $y=t^2-s^2$이라 하면 $g(s,t)=f(x,y)$이고
+        $$\frac{\partial x}{\partial s}=2s,\quad\frac{\partial x}{\partial t}=-2t,\quad\frac{\partial y}{\partial s}=-2s,\quad\frac{\partial y}{\partial t}=2t$$</li>
+      <li>연쇄법칙으로
+        $$\frac{\partial g}{\partial s}=\frac{\partial f}{\partial x}(2s)+\frac{\partial f}{\partial y}(-2s),\qquad\frac{\partial g}{\partial t}=\frac{\partial f}{\partial x}(-2t)+\frac{\partial f}{\partial y}(2t)$$</li>
+      <li>그러므로
+        $$t\frac{\partial g}{\partial s}+s\frac{\partial g}{\partial t}=\left(2st\frac{\partial f}{\partial x}-2st\frac{\partial f}{\partial y}\right)+\left(-2st\frac{\partial f}{\partial x}+2st\frac{\partial f}{\partial y}\right)=0$$</li>
+    </ol>
+    <p>$f$가 무엇인지 몰라도 증명이 돼요. $f$의 편도함수는 기호로 둔 채 계산만 하면 서로 지워져요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="ex7">예제 7 · 2계 편도함수</h2>
+    <div class="problem"><span class="tag">예제 7</span>$z=f(x,y)$가 연속인 2계 편도함수를 가지며, $x=r^2+s^2$이고 $y=2rs$일 때, (a) $\dfrac{\partial z}{\partial r}$과 (b) $\dfrac{\partial^2z}{\partial r^2}$을 구하라.</div>
+    <h3>(a)</h3>
+    $$\frac{\partial z}{\partial r}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial r}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial r}=\frac{\partial z}{\partial x}(2r)+\frac{\partial z}{\partial y}(2s)$$
+    <h3>(b)</h3>
+    <ol class="steps">
+      <li>(a)의 결과를 $r$로 한 번 더 미분해요. 첫 항은 곱의 미분이 필요해요.
+        $$\frac{\partial^2z}{\partial r^2}=\frac{\partial}{\partial r}\left(2r\frac{\partial z}{\partial x}+2s\frac{\partial z}{\partial y}\right)=2\frac{\partial z}{\partial x}+2r\frac{\partial}{\partial r}\left(\frac{\partial z}{\partial x}\right)+2s\frac{\partial}{\partial r}\left(\frac{\partial z}{\partial y}\right)$$</li>
+      <li>여기서 주의할 점은 $\frac{\partial z}{\partial x}$ 자체도 $x$, $y$의 함수라서, $r$로 미분할 때 <b>다시 연쇄법칙</b>이 필요하다는 거예요.
+        $$\frac{\partial}{\partial r}\left(\frac{\partial z}{\partial x}\right)=\frac{\partial^2z}{\partial x^2}\frac{\partial x}{\partial r}+\frac{\partial^2z}{\partial y\,\partial x}\frac{\partial y}{\partial r}=\frac{\partial^2z}{\partial x^2}(2r)+\frac{\partial^2z}{\partial y\,\partial x}(2s)$$
+        $$\frac{\partial}{\partial r}\left(\frac{\partial z}{\partial y}\right)=\frac{\partial^2z}{\partial x\,\partial y}(2r)+\frac{\partial^2z}{\partial y^2}(2s)$$</li>
+      <li>대입하고, 2계 편도함수가 연속이라 클레로의 정리로 $\frac{\partial^2z}{\partial y\,\partial x}=\frac{\partial^2z}{\partial x\,\partial y}$를 쓰면
+        $$\frac{\partial^2z}{\partial r^2}=2\frac{\partial z}{\partial x}+4r^2\frac{\partial^2z}{\partial x^2}+8rs\frac{\partial^2z}{\partial x\,\partial y}+4s^2\frac{\partial^2z}{\partial y^2}$$</li>
+    </ol>
+    <div class="exam"><strong>핵심.</strong> 2계를 구할 때 $\frac{\partial z}{\partial x}$를 $r$로 미분하면서 그냥 0이나 $\frac{\partial^2 z}{\partial x\,\partial r}$로 쓰기 쉬워요. $\frac{\partial z}{\partial x}$도 $z$와 똑같이 $x$, $y$를 거쳐 $r$에 의존하는 함수예요. 같은 나무 그림을 한 번 더 쓴다고 생각하면 돼요.</div>
+
+    <!-- ===================================================== -->
+    <h2 id="implicit">음함수 미분법</h2>
+    <p>연쇄법칙을 쓰면 3.5절의 음함수 미분법을 공식 하나로 정리할 수 있어요.</p>
+    <h3>$y=f(x)$가 $F(x,y)=0$으로 주어질 때</h3>
+    <p>$F$가 미분가능하고 $y$가 $x$의 미분가능한 함수라면, $F(x,y)=0$의 양변을 $x$로 미분해요. 나무 그림으로 $F$는 $x$를 직접, 그리고 $y$를 거쳐 $x$에 의존하니</p>
+    $$\frac{\partial F}{\partial x}\frac{dx}{dx}+\frac{\partial F}{\partial y}\frac{dy}{dx}=0$$
+    <p>이고, $\frac{dx}{dx}=1$이므로 $\frac{\partial F}{\partial y}\ne0$이면</p>
+    <div class="summary-box">
+      $$\frac{dy}{dx}=-\frac{\partial F/\partial x}{\partial F/\partial y}=-\frac{F_x}{F_y} \tag{6}$$
+    </div>
+    <h3>$z=f(x,y)$가 $F(x,y,z)=0$으로 주어질 때</h3>
+    <p>$F$와 $f$가 미분가능하면, $F(x,y,z)=0$의 양변을 $x$로 편미분해요($y$는 고정이라 $\frac{\partial y}{\partial x}=0$).</p>
+    $$\frac{\partial F}{\partial x}\frac{\partial x}{\partial x}+\frac{\partial F}{\partial y}\frac{\partial y}{\partial x}+\frac{\partial F}{\partial z}\frac{\partial z}{\partial x}=0\quad\Longrightarrow\quad\frac{\partial F}{\partial x}+\frac{\partial F}{\partial z}\frac{\partial z}{\partial x}=0$$
+    <p>그러므로 $\frac{\partial F}{\partial z}\ne0$이면</p>
+    <div class="summary-box">
+      $$\frac{\partial z}{\partial x}=-\frac{\partial F/\partial x}{\partial F/\partial z},\qquad\frac{\partial z}{\partial y}=-\frac{\partial F/\partial y}{\partial F/\partial z} \tag{7}$$
+    </div>
+    <p>모든 항을 좌변으로 옮겨 $F=0$ 꼴로 만들고, $F$를 <b>보통의 다변수함수처럼</b> 편미분하면 끝이에요. 이때 $F_x$를 구할 때는 $y$(그리고 $z$)를 상수로 봐요.</p>
+
+    <div class="problem"><span class="tag">예제 8</span>$x^3+y^3=6xy$일 때 $y'$을 구하라.</div>
+    <ol class="steps">
+      <li>$F(x,y)=x^3+y^3-6xy=0$으로 놓으면 $F_x=3x^2-6y$, $F_y=3y^2-6x$.</li>
+      <li>식 6으로부터
+        $$\frac{dy}{dx}=-\frac{F_x}{F_y}=-\frac{3x^2-6y}{3y^2-6x}=-\frac{x^2-2y}{y^2-2x}$$</li>
+    </ol>
+    <p>이 곡선은 데카르트의 엽선(folium of Descartes)이에요. $y^2=2x$인 점에서는 분모가 0이라 접선이 수직이에요.</p>
+    <figure class="plot" id="fig-folium">
+      <figcaption>곡선 $x^3+y^3=6xy$ 위를 점이 움직이고, 그 점에서 기울기 $-\frac{F_x}{F_y}$인 접선(빨강)이 그려져요. 점선은 점근선 $x+y=-2$예요.</figcaption>
+    </figure>
+
+    <div class="problem"><span class="tag">예제 9</span>$x^3+y^3+z^3+6xyz=1$일 때 $\dfrac{\partial z}{\partial x}$와 $\dfrac{\partial z}{\partial y}$를 구하라.</div>
+    <ol class="steps">
+      <li>$F(x,y,z)=x^3+y^3+z^3+6xyz-1$로 놓으면
+        $$F_x=3x^2+6yz,\qquad F_y=3y^2+6xz,\qquad F_z=3z^2+6xy$$</li>
+      <li>식 7로부터
+        $$\frac{\partial z}{\partial x}=-\frac{3x^2+6yz}{3z^2+6xy}=-\frac{x^2+2yz}{z^2+2xy},\qquad\frac{\partial z}{\partial y}=-\frac{3y^2+6xz}{3z^2+6xy}=-\frac{y^2+2xz}{z^2+2xy}$$</li>
+    </ol>
+    <p>13.3 예제 5와 같은 결과예요. 그때는 $z$를 $x$, $y$의 함수로 보고 양변을 직접 미분했고, 이번엔 공식에 넣었을 뿐이에요.</p>
+
+    <!-- ===================================================== -->
+    <h2 id="summary">한눈에 정리</h2>
+    <div class="summary-box">
+      <ul>
+        <li>경우 1: $\dfrac{dz}{dt}=\dfrac{\partial z}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial z}{\partial y}\dfrac{dy}{dt}$.</li>
+        <li>경우 2: $\dfrac{\partial z}{\partial s}=\dfrac{\partial z}{\partial x}\dfrac{\partial x}{\partial s}+\dfrac{\partial z}{\partial y}\dfrac{\partial y}{\partial s}$ ($t$도 같은 방식).</li>
+        <li>일반 형태: 중간변수마다 한 항씩, “맨 위에서 그 변수까지 가는 모든 경로의 곱을 더한다”(나무 그림).</li>
+        <li>2계 편도함수: $\frac{\partial z}{\partial x}$도 중간변수를 거쳐 의존하므로 다시 연쇄법칙.</li>
+        <li>음함수: $\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$, $\dfrac{\partial z}{\partial x}=-\dfrac{F_x}{F_z}$, $\dfrac{\partial z}{\partial y}=-\dfrac{F_y}{F_z}$.</li>
+      </ul>
+    </div>
+
+    <!-- ===================================================== -->
+    <h2 id="check">자가 점검</h2>
+    <p>보기를 고르면 바로 정답과 풀이가 나와요.</p>
+    <div id="quiz"></div>
+
+    <nav class="pager" aria-label="절 이동"></nav>
+  </main>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/space.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { fmt, label } = Plot;
+  const V = Space.V;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const num = (v, d) => fmt(v, d == null ? 2 : d);
+  const TAU = 2 * Math.PI;
+  const samples = (f, a, b, n) => { const out = []; for (let i = 0; i <= n; i++) out.push(f(a + (b - a) * i / n)); return out; };
+  const segHtml = (labels, aria, cls) =>
+    '<span class="seg ' + (cls || "") + '" role="group" aria-label="' + aria + '">' +
+    labels.map((l, k) => '<button type="button" data-k="' + k + '" aria-pressed="false">' + l + "</button>").join("") + "</span>";
+  function pressOne(group, btn) { group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false")); }
+  function wireSeg(api, cls, fn, first) {
+    const g = api.bar.querySelector("." + cls), bs = [...g.querySelectorAll("button")];
+    bs.forEach((b, k) => b.addEventListener("click", () => { pressOne(g, b); fn(k); }));
+    pressOne(g, bs[first || 0]);
+  }
+  const tex = (s) => (window.katex ? katex.renderToString(s, { throwOnError: false }) : s);
+  function seg2(ctx, T, A, B, color, w, dash, alpha) {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 2; ctx.globalAlpha = alpha == null ? 1 : alpha; if (dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(T.X(A[0]), T.Y(A[1])); ctx.lineTo(T.X(B[0]), T.Y(B[1])); ctx.stroke(); ctx.restore();
+  }
+
+  /* ---------- 절 머리: 갈래로 흘러 내려가는 나무 ---------- */
+  (function () {
+    const cv = document.getElementById("hero"), ctx = cv.getContext("2d");
+    let W, H, ph = 0.35, start = 0;
+    function size() { const d = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    function draw() {
+      const C = Plot.palette(); ctx.clearRect(0, 0, W, H);
+      const root = [W * 0.5, H * 0.14], mids = [[W * 0.3, H * 0.52], [W * 0.7, H * 0.52]];
+      const leaves = [[W * 0.16, H * 0.9], [W * 0.42, H * 0.9], [W * 0.58, H * 0.9], [W * 0.84, H * 0.9]];
+      const edges = [[root, mids[0]], [root, mids[1]], [mids[0], leaves[0]], [mids[0], leaves[1]], [mids[1], leaves[2]], [mids[1], leaves[3]]];
+      edges.forEach(([a, b], i) => { ctx.save(); ctx.strokeStyle = i > 1 && i % 2 ? C.curve : C.aux; ctx.globalAlpha = .55; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore(); });
+      [root, ...mids, ...leaves].forEach((p) => Plot.dot(ctx, p[0], p[1], 4.5, C.ink, C.surface));
+      const k = ph % 1, s = k < 0.5 ? k * 2 : (k - 0.5) * 2;
+      [[1, 3], [0, 1]].forEach(([mi, li]) => {
+        const m = mids[mi], l = leaves[li], p = k < 0.5 ? [root[0] + (m[0] - root[0]) * s, root[1] + (m[1] - root[1]) * s] : [m[0] + (l[0] - m[0]) * s, m[1] + (l[1] - m[1]) * s];
+        Plot.dot(ctx, p[0], p[1], 5.5, C.curve, C.surface);
+      });
+    }
+    function tick(now) { if (!start) start = now; ph = (now - start) / 2600; draw(); requestAnimationFrame(tick); }
+    size(); reduce ? draw() : requestAnimationFrame(tick);
+    if ("ResizeObserver" in window) new ResizeObserver(() => { size(); draw(); }).observe(cv);
+  })();
+
+  /* ---------- 예제 1: 곡면 위를 움직이는 점 ---------- */
+  (function () {
+    const f = (x, y) => x * x * y + 3 * x * Math.pow(y, 4), zs = 0.32, FL = -1.5;
+    const fx = (x, y) => 2 * x * y + 3 * Math.pow(y, 4), fy = (x, y) => x * x + 12 * x * y * y * y;
+    const xt = (t) => Math.sin(2 * t), yt = (t) => Math.cos(t), dx = (t) => 2 * Math.cos(2 * t), dy = (t) => -Math.sin(t);
+    const P = (t) => [xt(t), yt(t), zs * f(xt(t), yt(t))];
+    Space.mount(document.getElementById("fig-curve"), {
+      range: 2.1, center: [0, 0, -0.2], height: 440, axes: [1.5, 1.5, 1.6], view: { az: 35, el: 24 }, negAxes: .6,
+      t: { min: 0, max: TAU, value: 0, label: "t", duration: 12 },
+      alt: "곡면 위를 따라가는 곡선과 높이의 변화율",
+      draw(S, C, api) {
+        const t = api.t, p = P(t), dzdt = fx(xt(t), yt(t)) * dx(t) + fy(xt(t), yt(t)) * dy(t);
+        const v = V.unit([dx(t), dy(t), zs * dzdt]), L = 0.55;
+        S.poly([[-1.15, -1.15, FL], [1.15, -1.15, FL], [1.15, 1.15, FL], [-1.15, 1.15, FL]], { fill: "--axis", alpha: .07, stroke: "--axis", strokeAlpha: .35 });
+        S.path(samples((s) => [xt(s), yt(s), FL], 0, TAU, 240), { color: "--muted", width: 1.4, dash: [4, 4] });
+        S.mesh([{ f: (u, w) => [u, w, zs * f(u, w)], u: [-1.1, 1.1], v: [-1.1, 1.1], n: 30, color: "--aux", alpha: .55, lineAlpha: .14 }],
+          [{ pts: samples(P, 0, TAU, 360), color: "--ink", width: 2.2, bias: .03, xray: .35 },
+           { pts: [V.add(p, V.mul(v, -L)), V.add(p, V.mul(v, L))], color: "--curve", width: 3, bias: .06, xray: .5 }]);
+        S.line([p[0], p[1], FL], p, { color: "--muted", width: 1, dash: [3, 4] });
+        S.point([p[0], p[1], FL], { color: "--muted", r: 3.5, ring: false });
+        S.point(p, { color: "--curve", r: 5.5 });
+      },
+      readout: (api) => {
+        const t = api.t, x = xt(t), y = yt(t), a = fx(x, y), b = fy(x, y), dzdt = a * dx(t) + b * dy(t);
+        return "t = <b>" + num(t) + "</b> · (x, y) = (" + num(x) + ", " + num(y) + ") · z = " + num(f(x, y)) +
+          "<br>z<sub>x</sub>·x′ + z<sub>y</sub>·y′ = (" + num(a) + ")(" + num(dx(t)) + ") + (" + num(b) + ")(" + num(dy(t)) + ") = <b>" + num(dzdt) + "</b> = dz/dt";
+      },
+    });
+  })();
+
+  /* ---------- 나무 그림 ---------- */
+  (function () {
+    // root, mids, leaves(같은 이름이 중간변수마다 반복), 경우 1은 일변수라 d 기호
+    const CASES = [
+      { name: "경우 1", root: "z", mids: ["x", "y"], leaves: ["t"], ord: true, targets: ["t"] },
+      { name: "경우 2", root: "z", mids: ["x", "y"], leaves: ["s", "t"], targets: ["s", "t"] },
+      { name: "예제 4", root: "w", mids: ["x", "y", "z", "t"], leaves: ["u", "v"], targets: ["u", "v"] },
+      { name: "예제 5", root: "u", mids: ["x", "y", "z"], leaves: ["r", "s", "t"], targets: ["r", "s", "t"] },
+    ];
+    let cs = CASES[1], ti = 0;
+    const d1 = (a, b) => (cs.ord ? "∂" + a + "/∂" + b : "∂" + a + "/∂" + b);
+    const d2 = (a, b) => (cs.ord ? "d" + a + "/d" + b : "∂" + a + "/∂" + b);
+    const panel = {
+      curve: false, x: () => 0, y: () => 0, grid: 0, height: 330, alt: "연쇄법칙 나무 그림",
+      view: { x: [0.2, 10.2], y: [0.6, 7.2] },
+      over(ctx, T, t, C) {
+        const nm = cs.mids.length, nl = cs.leaves.length, tot = nm * nl;
+        const LX = (k) => 0.6 + 8.8 * (tot === 1 ? 0.5 : k / (tot - 1));
+        const R = [5, 6.4], MY = 4.1, LY = 1.4;
+        const mids = cs.mids.map((m, i) => { const xs = cs.leaves.map((_, j) => LX(i * nl + j)); return [xs.reduce((a, b) => a + b, 0) / nl, MY]; });
+        if (tot === 2) { mids[0][0] = 2.8; mids[1][0] = 7.2; }
+        const target = cs.targets[ti];
+        const hot = (i, j) => cs.leaves[j] === target;
+        // 가지
+        cs.mids.forEach((m, i) => {
+          const M = mids[i], onAny = cs.leaves.some((_, j) => hot(i, j));
+          seg2(ctx, T, R, M, onAny ? C.curve : C.axis, onAny ? 2.6 : 1.4, null, onAny ? 1 : .7);
+          const mx = (R[0] + M[0]) / 2, my = (R[1] + M[1]) / 2;
+          label(ctx, d1(cs.root, m), T.X(mx) + (M[0] < R[0] ? -8 : 8), T.Y(my), { size: 13, italic: true, color: onAny ? C.curve : C.muted, align: M[0] < R[0] ? "right" : "left", halo: C.surface });
+          cs.leaves.forEach((l, j) => {
+            const Lp = [LX(i * nl + j), LY], h = hot(i, j);
+            seg2(ctx, T, M, Lp, h ? C.curve : C.axis, h ? 2.6 : 1.2, null, h ? 1 : .6);
+            if (h || tot <= 4) {
+              const lx = (M[0] + Lp[0]) / 2, ly = (M[1] + Lp[1]) / 2;
+              label(ctx, d2(m, l), T.X(lx) + (Lp[0] < M[0] ? -6 : 6), T.Y(ly), { size: 12, italic: true, color: h ? C.curve : C.muted, align: Lp[0] < M[0] ? "right" : "left", halo: C.surface });
+            }
+            label(ctx, l, T.X(Lp[0]), T.Y(Lp[1]) + 18, { size: 16, italic: true, math: true, color: h ? C.curve : C.muted, align: "center" });
+            Plot.dot(ctx, T.X(Lp[0]), T.Y(Lp[1]), 4.5, h ? C.curve : C.axis, C.surface);
+          });
+          Plot.dot(ctx, T.X(M[0]), T.Y(M[1]), 5, C.ink, C.surface);
+          label(ctx, m, T.X(M[0]) + (M[0] < R[0] ? -12 : 12), T.Y(M[1]) - 2, { size: 16, italic: true, math: true, color: C.ink, align: M[0] < R[0] ? "right" : "left", halo: C.surface });
+        });
+        Plot.dot(ctx, T.X(R[0]), T.Y(R[1]), 5.5, C.ink, C.surface);
+        label(ctx, cs.root, T.X(R[0]), T.Y(R[1]) - 18, { size: 17, italic: true, math: true, color: C.ink, align: "center" });
+        // 경로를 따라 내려가는 점
+        const k = t, s = k < 0.5 ? k * 2 : (k - 0.5) * 2;
+        cs.mids.forEach((m, i) => cs.leaves.forEach((l, j) => {
+          if (!hot(i, j)) return;
+          const M = mids[i], Lp = [LX(i * nl + j), LY];
+          const p = k < 0.5 ? [R[0] + (M[0] - R[0]) * s, R[1] + (M[1] - R[1]) * s] : [M[0] + (Lp[0] - M[0]) * s, M[1] + (Lp[1] - M[1]) * s];
+          Plot.dot(ctx, T.X(p[0]), T.Y(p[1]), 5, C.curve, C.surface);
+        }));
+      },
+    };
+    const api = Plot.mount(document.getElementById("fig-tree"), {
+      t: { min: 0, max: 1, value: 0.75, label: "경로" }, duration: 3, panels: [panel],
+      controls: segHtml(CASES.map((c) => c.name), "경우 고르기", "tr-c") + " " + segHtml(["∂/∂s", "∂/∂t", "∂/∂r"], "구할 도함수", "tr-t"),
+      readout: () => {
+        const tg = cs.targets[ti], D = cs.ord ? "d" : "\\partial";
+        const terms = cs.mids.map((m) => "\\frac{\\partial " + cs.root + "}{\\partial " + m + "}\\frac{" + D + " " + m + "}{" + D + " " + tg + "}");
+        return tex("\\displaystyle\\frac{" + D + " " + cs.root + "}{" + D + " " + tg + "}=" + terms.join("+")) + " &nbsp;(항 " + cs.mids.length + "개 = 중간변수 개수)";
+      },
+    });
+    const tg = api.bar.querySelector(".tr-t");
+    function rebuildTargets() {
+      tg.innerHTML = cs.targets.map((v, k) => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === ti) + '">' + (cs.ord ? "d" : "∂") + cs.root + "/" + (cs.ord ? "d" : "∂") + v + "</button>").join("");
+      [...tg.querySelectorAll("button")].forEach((b, k) => b.addEventListener("click", () => { ti = k; pressOne(tg, b); api.redraw(); }));
+    }
+    wireSeg(api, "tr-c", (k) => { cs = CASES[k]; ti = 0; rebuildTargets(); api.redraw(); }, 1);
+    rebuildTargets(); api.redraw();
+  })();
+
+  /* ---------- 예제 8: 데카르트의 엽선 ---------- */
+  (function () {
+    const pt = (p) => [6 * p / (1 + p * p * p), 6 * p * p / (1 + p * p * p)];
+    const pOf = (t) => Math.tan(-0.62 + (Math.PI / 2 - 0.02 + 0.62) * t);   // p = tan φ, 루프 + 둘째 사분면 가지
+    const panel = {
+      curve: false, x: () => 0, y: () => 0, grid: 1, maxWidth: "540px", alt: "데카르트의 엽선과 접선",
+      view: { x: [-4.2, 4.6], y: [-4.2, 4.6] }, ticks: { x: [-3, -2, -1, 1, 2, 3, 4], y: [-3, -2, -1, 1, 2, 3, 4] },
+      over(ctx, T, t, C) {
+        seg2(ctx, T, [-6.6, 4.6], [4.6, -6.6], C.muted, 1.2, [5, 5], .8);
+        const draw = (a, b) => {
+          ctx.save(); ctx.strokeStyle = C.aux; ctx.lineWidth = 2.4; ctx.beginPath(); let pen = false;
+          for (let i = 0; i <= 600; i++) { const ph = a + (b - a) * i / 600, q = pt(Math.tan(ph)); if (!isFinite(q[0]) || Math.abs(q[0]) > 9 || Math.abs(q[1]) > 9) { pen = false; continue; } pen ? ctx.lineTo(T.X(q[0]), T.Y(q[1])) : ctx.moveTo(T.X(q[0]), T.Y(q[1])); pen = true; }
+          ctx.stroke(); ctx.restore();
+        };
+        draw(-Math.PI / 2 + 0.001, -Math.PI / 4 - 0.01); draw(-Math.PI / 4 + 0.01, Math.PI / 2 - 0.001);
+        const q = pt(pOf(t)), x = q[0], y = q[1], Fx = 3 * x * x - 6 * y, Fy = 3 * y * y - 6 * x;
+        const d = [Fy, -Fx], L = Math.hypot(d[0], d[1]) || 1, u = [d[0] / L * 2.2, d[1] / L * 2.2];
+        seg2(ctx, T, [x - u[0], y - u[1]], [x + u[0], y + u[1]], C.curve, 2.4);
+        Plot.dot(ctx, T.X(x), T.Y(y), 6, C.curve, C.surface);
+        label(ctx, "x³ + y³ = 6xy", T.X(1.2), T.Y(3.9), { size: 13, color: C.aux, halo: C.surface });
+        label(ctx, "x + y = −2", T.X(-3.9), T.Y(1.6), { size: 12, color: C.muted, halo: C.surface });
+      },
+    };
+    Plot.mount(document.getElementById("fig-folium"), {
+      t: { min: 0, max: 1, value: 0.62, label: "점" }, duration: 9, panels: [panel],
+      readout: (t) => {
+        const q = pt(pOf(t)), x = q[0], y = q[1], Fx = 3 * x * x - 6 * y, Fy = 3 * y * y - 6 * x;
+        return "점 (" + num(x) + ", " + num(y) + ") · F<sub>x</sub> = " + num(Fx) + ", F<sub>y</sub> = " + num(Fy) + " · " +
+          (Math.abs(Fy) < 0.05 ? "<b>수직 접선</b> (y² = 2x)" : "y′ = −F<sub>x</sub>/F<sub>y</sub> = <b>" + num(-Fx / Fy) + "</b>");
+      },
+    });
+  })();
+
+  /* ---------- 자가 점검 ---------- */
+  (function () {
+    const R = String.raw;
+    Quiz.mount(document.getElementById("quiz"), [
+      {
+        q: R`$z=xy$, $x=t^2$, $y=t^3$일 때 $\dfrac{dz}{dt}$는?`,
+        choices: [R`$5t^4$`, R`$6t^5$`, R`$t^5$`, R`$5t^5$`],
+        answer: 0,
+        explain: R`<p>$z_x\,x'+z_y\,y'=y(2t)+x(3t^2)=t^3\cdot2t+t^2\cdot3t^2=5t^4$. 바로 대입한 $z=t^5$을 미분해도 같아요.</p>`,
+      },
+      {
+        q: R`$z=f(x,y)$, $x=g(s,t)$, $y=h(s,t)$일 때 $\dfrac{\partial z}{\partial t}$의 항은 몇 개인가?`,
+        choices: [R`1개`, R`2개`, R`3개`, R`4개`],
+        answer: 1,
+        explain: R`<p>나무 그림에서 $z$에서 $t$까지 가는 경로는 $x$를 거치는 것과 $y$를 거치는 것, 2개예요. 항의 개수는 중간변수의 개수와 같아요.</p>`,
+      },
+      {
+        q: R`$z=x^2+y^2$, $x=s+t$, $y=s-t$일 때 $\dfrac{\partial z}{\partial s}$는?`,
+        choices: [R`$4s$`, R`$4t$`, R`$2s+2t$`, R`$0$`],
+        answer: 0,
+        explain: R`<p>$2x\cdot1+2y\cdot1=2(s+t)+2(s-t)=4s$예요.</p>`,
+      },
+      {
+        q: R`$w=f(x,y,z)$이고 $x$, $y$, $z$가 각각 $r$, $\theta$의 함수일 때 $\dfrac{\partial w}{\partial\theta}$는?`,
+        choices: [R`$f_x\dfrac{\partial x}{\partial\theta}+f_y\dfrac{\partial y}{\partial\theta}+f_z\dfrac{\partial z}{\partial\theta}$`, R`$f_x\dfrac{\partial x}{\partial r}+f_y\dfrac{\partial y}{\partial\theta}$`, R`$\dfrac{\partial x}{\partial\theta}+\dfrac{\partial y}{\partial\theta}+\dfrac{\partial z}{\partial\theta}$`, R`$f_\theta$`],
+        answer: 0,
+        explain: R`<p>중간변수 $x$, $y$, $z$ 세 개를 거치는 경로가 각각 하나씩이에요.</p>`,
+      },
+      {
+        q: R`$x^2+xy+y^2=7$일 때 $\dfrac{dy}{dx}$는?`,
+        choices: [R`$-\dfrac{2x+y}{x+2y}$`, R`$\dfrac{2x+y}{x+2y}$`, R`$-\dfrac{x+2y}{2x+y}$`, R`$-\dfrac{2x}{2y}$`],
+        answer: 0,
+        explain: R`<p>$F=x^2+xy+y^2-7$에서 $F_x=2x+y$, $F_y=x+2y$. 식 6에 따라 $-\frac{F_x}{F_y}$예요.</p>`,
+      },
+      {
+        q: R`$xyz=1$일 때 $\dfrac{\partial z}{\partial x}$는?`,
+        choices: [R`$-\dfrac{z}{x}$`, R`$-\dfrac{x}{z}$`, R`$\dfrac{z}{x}$`, R`$-yz$`],
+        answer: 0,
+        explain: R`<p>$F=xyz-1$, $F_x=yz$, $F_z=xy$. $-\frac{yz}{xy}=-\frac zx$예요. $z=\frac{1}{xy}$을 직접 미분한 $-\frac{1}{x^2y}$와 같아요.</p>`,
+      },
+      {
+        q: R`예제 7처럼 $z=f(x,y)$, $x=x(r,s)$, $y=y(r,s)$에서 $\dfrac{\partial}{\partial r}\left(\dfrac{\partial z}{\partial x}\right)$은?`,
+        choices: [R`$\dfrac{\partial^2z}{\partial x^2}\dfrac{\partial x}{\partial r}+\dfrac{\partial^2z}{\partial y\,\partial x}\dfrac{\partial y}{\partial r}$`, R`$0$`, R`$\dfrac{\partial^2z}{\partial x\,\partial r}$만`, R`$\dfrac{\partial^2z}{\partial x^2}$`],
+        answer: 0,
+        explain: R`<p>$\frac{\partial z}{\partial x}$도 $x$, $y$의 함수라 $r$로 미분할 때 다시 두 경로를 더해야 해요.</p>`,
+      },
+      {
+        q: R`예제 2에서 부피가 변하지 않는다면($\frac{dV}{dt}=0$) 압력의 변화율은?`,
+        choices: [R`$0.00831$ kPa/s`, R`$-0.04155$ kPa/s`, R`$0$`, R`$-0.04986$ kPa/s`],
+        answer: 0,
+        explain: R`<p>두 번째 항이 사라져 $\frac{8.31}{100}(0.1)=0.00831$ kPa/s로 증가해요.</p>`,
+      },
+    ]);
+  })();
+})();
+</script>
+</body>
+</html>

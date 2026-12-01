@@ -32,6 +32,9 @@
       { id: "13.2", title: "다변수함수의 극한과 연속", href: "13-2.html" },
       { id: "13.3", title: "편도함수", href: "13-3.html" },
       { id: "13.4", title: "접평면과 선형근사", href: "13-4.html" },
+      { id: "13.5", title: "연쇄법칙", href: "13-5.html" },
+      { id: "13.6", title: "방향도함수와 기울기 벡터", href: "13-6.html" },
+      { id: "13.7", title: "최솟값과 최댓값", href: "13-7.html" },
     ] },
   ];
   const ALL = CHAPTERS.flatMap((c) => c.sections);
